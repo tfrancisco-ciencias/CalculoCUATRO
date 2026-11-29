@@ -22,7 +22,9 @@
             sen: "\\operatorname{sen}",
             seg: ["\\overrightarrow{#1}", 1],
             id: "\\operatorname{id}",
-            senh:"\\operatorname{senh}"
+            senh:"\\operatorname{senh}",
+            jac: ['\\dfrac{\\partial(#1)}{\\partial(#2)}', 2]
+
           },
           tags: "ams", /* this part is for numbered equations */
           inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -922,19 +924,7 @@
           &+& \int_{\mathcal{R}}R(\mathbb{r}(u,v)) \frac{\partial(X,Y)}{\partial(u,v)}dudv \\
           \end{eqnarray*}
         </p>
-        <p>
-          Por simplicidad denotamos 
-          \begin{eqnarray*} 
-          \int_{\mathcal{S}} P(x,y,z)dy\wedge dz &=& \int_{\mathcal{R}}P(\mathbb{r}(u,v))\frac{\partial(Y,Z)}{\partial(u,v)}dudv \\
-          \int_{\mathcal{S}} Q(x,y,z)dz\wedge dx &=& \int_{\mathcal{R}}Q(\mathbb{r}(u,v))\frac{\partial(Z,X)}{\partial(u,v)}dudv \\
-          \int_{\mathcal{S}} R(x,y,z)dx\wedge dy &=& \int_{\mathcal{R}}R(\mathbb{r}(u,v))\frac{\partial(X,Y)}{\partial(u,v)}dudv \\
-          \end{eqnarray*}
-          y entonces podemos escribir con esta notación 
-          \[
-          \int_{\mathcal{S}}\mathbb{F}\cdot d\mathcal{S}=\int_{\mathcal{S}} Pdy\wedge dz+Q dz\wedge dx + R dx\wedge dy
-          \]
-        </p>
-
+       
       </div>
 
 
@@ -1054,16 +1044,14 @@
           </p>
 
           <p>
-            
-            Entonces 
-            \begin{eqnarray*}
-            \int_{\partial \mathcal{S}} A dx + Bdy+Cd&=&\int_{\mathcal{S}} (\partial_xB-\partial_yA)dx\wedge dy \\
-            &+& \int_{\mathcal{S}}(\partial_y C - \partial_zB)dy\wedge dz\\
-            &+& \int_{\mathcal{S}}(\partial_zA-\partial_xC)dz\wedge dx
-            \end{eqnarray*}
+            Usando el <a href="./S7.html#Def:Rotacional">rotacional</a> podemos reescribir el teorema como 
+            \[
+            \int_{\partial S} \mathbb{F}\cdot d\partial S= \int_S (\nabla \times  \mathbb{F})\cdot dS  
+            \]
             donde \(\partial S\) tiene la orientación inducida por \(\mathcal{S}\)
             utilizando la regla de la mano izquierda.
           </p>
+
           
         
 
@@ -1074,13 +1062,8 @@
             <img src="./Images/Sec8-img9.png" alt="Stokes" width="500" height="auto">
             </div>
         </p>
-          <p>
-            Usando el <a href="./S7.html#Def:Rotacional">rotacional</a> podemos reescribir el teorema como 
-            \[
-            \int_{\partial S} \mathbb{F}\cdot d\partial S= \int_S (\nabla \times  \mathbb{F})\cdot dS  
-            \]
-          </p>
-
+         
+          
         
           <p>
             Notas.
@@ -1089,7 +1072,7 @@
               <ol>
               <li>
                   Durante la prueba vamos a suponer que \(S\) está parametrizada por 
-                  una función \(r:\mathcal{S}\to \mathbb{R}^3\), clase \(C^2\), inyectiva. Estas condiciónes 
+                  una función \(r:\mathcal{S}\to \mathbb{R}^3\), clase \(C^2\) e inyectiva. Estas condiciónes 
                   no  son necesarias para la validez del teorema  pero la vamos a necesitar para dar una 
                   demostración.
               </li>
@@ -1102,7 +1085,265 @@
               </ol>
 
 
-          <button class="respButton hvr-grow"> Demostración </button>
+          <button class="respButton hvr-grow"> Demostración escrita </button>
+            <div class="resp-box">
+              <p>
+
+              Sea $R\subset\mathbb{R}^2$ una región del plano en la que es válido el 
+              teorema de Green (como una región de tipo I ó II), de tal forma que su frontera, $\partial R$, es una curva cerrada simple, suave a trozos y orientada positivamente. 
+              Sea
+              \[
+                \mathbb{r}\colon R\to\mathbb{R}^3,\qquad \mathbb{r}(u,v)=\bigl(x(u,v),\,y(u,v),\,z(u,v)\bigr),
+              \]
+              una parametrización de clase $C^2$ que, además, es inyectiva. Sea $S=\mathbb{r}(R)$ la superficie parametrizada.
+
+              </p>
+              <p>
+                Como $\mathbb{r}$ es inyectiva, 
+                la imagen de $\partial R$ bajo $\mathbb{r}$ 
+                es una curva cerrada simple, suave a trozos, que 
+                es la frontera $\partial S$ de la superficie. 
+                Si $\gamma(t)=(u(t),v(t))$, con $t\in[\alpha,\beta]$, 
+                es una parametrización de $\partial R$, entonces 
+                $\mathbb{r}\circ\gamma$ es una parametrización de $\partial S$.
+              </p>
+              <h3>Paso 1</h3>
+              <p>
+                
+                <p>
+                Reducción de 
+                \[
+                \int_S(\nabla \times \mathbb{F})\,dS.
+                \]
+                </p>
+                
+              </p> 
+
+              <p>
+                Sea $\mathbb{F} = (A, B, C)$
+                un campo vectorial clase $C^1$ definido en $U$. Para simplificar 
+                notación vamos a denotar: $A_x:=\partial_x A, A_y=\partial_y A, A_z=\partial_z A$ y 
+                similarmente con las otras funciones.  Entonces su rotacional se escribe como:
+              
+                \begin{equation*}
+                  \nabla \times \mathbb{F}
+                  = (C_y-B_z) \hat{i}
+                  + (A_z-C_x)\hat{j}
+                  + (B_x-A_y)\hat{k} .
+                \end{equation*}
+
+              </p>
+              <p>
+                Usando la notación 
+                \begin{eqnarray*} 
+                 \frac{\partial(x,y)}{\partial(u,v)}&=&x_uy_v-x_vy_u,  \\
+                \frac{\partial(y,z)}{\partial(u,v)}&=&y_uz_v-y_vz_u, \\
+                \frac{\partial(z,x)}{\partial(u,v)}&=&z_ux_v-z_vx_u,
+                \end{eqnarray*}
+                la integral de superficie se puede escribir como
+                \begin{eqnarray*}
+                \int_S \nabla \times \mathbb{F} dS
+                &=& \int_{\mathcal{R}}((\partial_y C - \partial_zB)\circ \mathbb{r}) \frac{\partial(y,z)}{\partial(u,v)}dudv\\
+                &+& \int_{\mathcal{R}}((\partial_zA-\partial_xC)\circ \mathbb{r})\frac{\partial(z,x)}{\partial(u,v)}dudv\\
+                &=& \int_{\mathcal{R}} ((\partial_xB-\partial_yA)\circ \mathbb{r} )\frac{\partial(x,y)}{\partial(u,v)}dudv\\
+              \end{eqnarray*}
+              Agrupando los términos con $A,B$ y $C$ podemos escribir
+              \begin{eqnarray*} 
+                \int_S \nabla \times \mathbb{F} dS&=& \int_{\mathcal{R}} \left( (A_z\circ \mathbb{r}) \frac{\partial(y,z)}{\partial(u,v)} - (A_y\circ \mathbb{r})\frac{\partial(z,x)}{\partial(u,v)}\right)dudv \\
+                &+& \int_{\mathcal{R}}\left( (B_x\circ \mathbb{r}) \frac{\partial(z,x)}{\partial(u,v)} -(B_z\circ \mathbb{r})\frac{\partial(x,y)}{\partial(u,v)}\right)dudv \\
+                &+& \int_{\mathcal{R}} \left( (C_y\circ \mathbb{r}) \frac{\partial(x,y)}{\partial(u,v)} -C_x\circ \mathbb{r}\frac{\partial(y,z)}{\partial(u,v)}\right)dudv
+              \end{eqnarray*}
+              </p>
+              <p>
+                Por otro lado, la integral de línea se puede escribir como:
+              \[
+                \int_{\partial S}\mathbb{F}d\partial S=\int_{\partial S}Adx +Bdx+Cdz.
+              \]
+              </p>
+
+              <p>
+                Reducción a tres casos
+              </p>
+              <p>
+              Tomando los casos:
+                <ol>
+                  <li>$A=B=0$</li>
+                  <li>$C=A=0$</li>
+                  <li>$C=B=0$</li>
+                </ol>
+                la igualdad del Teorema de Stokes se transforma:
+                \begin{eqnarray} 
+                   \int_{\partial S}C\,dz&=&\int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv \label{Aux1:Stokes}\\
+                   \int_{\partial S}B\,dy&=&\int_{\mathcal{R}}\left(B_x\jac{x,y}{u,v}-B_z\jac{y,z}{u,v}\right)du\,dv \label{Aux2:Stokes} \\
+                   \int_{\partial S}A\,dx&=&\int_{\mathcal{R}}\left(A_z\jac{z,x}{u,v}-A_y\jac{x,y}{u,v}\right)du\,dv \label{Aux3:Stokes}
+                \end{eqnarray}
+              </p>
+                <p>
+                  Nota: en las igualdades anteriores omitimos la composición con \(\mathbb{r}\)
+                  para simplificar la notación.
+                </p>
+                <p>  
+                Inversamente, si \eqref{Aux1:Stokes},\eqref{Aux2:Stokes} y \eqref{Aux3:Stokes} son ciertas, sumando las 3 integrales obtenemos:
+                \[
+                  \int_{\partial S}\mathbb{F}\cdot d\,\partial S=\int_S(\nabla \times F)\,dS.
+                \]
+                Entonces el Teorema de Stokes es equivalente a probar \eqref{Aux1:Stokes},\eqref{Aux2:Stokes} y \eqref{Aux3:Stokes} . 
+                La ventaja de \eqref{Aux1:Stokes},\eqref{Aux2:Stokes} y \eqref{Aux3:Stokes} es que aparece sólo una función del campo.
+                </p>
+              
+                <p>
+                <b>Nota:</b> sólo vamos a probar
+                \[
+                  \int_{\partial S}C\,dz=\int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv
+                \]
+                pues las otras son análogas.
+
+               Fin Paso 1.
+               </p>
+                
+                <h3>Paso 2.</h3> 
+                <p></p>
+                Todos los esfuerzos se enfocan en probar:
+                \begin{equation}\label{Aux4:Stokes}
+                  \underbrace{\int_{\partial S}C\,dz}_{\text{integral de 1-dim.}}
+                  =
+                  \underbrace{\int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv}_{\text{integral 2-dim.}}
+                \end{equation}
+                <p>
+                  La idea es empezar por al lado derecho de \eqref{Aux4:Stokes} y llegar al lado izquierdo.
+                </p>
+                
+                <p>
+                  Sea $\rho:=C\circ r\colon\mathcal{R}\to\mathbb{R}$, es decir,
+                \[
+                  \rho(u,v)=C(r(u,v))=C\bigl(x(u,v),y(u,v),z(u,v)\bigr).
+                \]
+                Sus derivadas parciales son:
+                \begin{align}
+                  \partial_u\rho&=\frac{\partial C}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial C}{\partial y}\frac{\partial y}{\partial u}+\frac{\partial C}{\partial z}\frac{\partial z}{\partial u}
+                  \quad\Longrightarrow\quad
+                  \boxed{\rho_u=C_x x_u+C_y y_u+C_z z_u}\\
+                  \partial_v\rho&=\frac{\partial C}{\partial x}\frac{\partial x}{\partial v}+\frac{\partial C}{\partial y}\frac{\partial y}{\partial v}+\frac{\partial C}{\partial z}\frac{\partial z}{\partial v}
+                  \quad\Longrightarrow\quad
+                  \boxed{\rho_v=C_x x_v+C_y y_v+C_z z_v}
+                \end{align}
+
+                </p>
+                <p>
+                  Desarrollando el integrando de la integral 2-dimensional en \eqref{Aux4:Stokes} tenemos:
+                \begin{align*}
+                  C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}
+                  &=C_y\begin{vmatrix}y_u&z_u\\y_v&z_v\end{vmatrix}-C_x\begin{vmatrix}z_u&x_u\\z_v&x_v\end{vmatrix}\\
+                  &=C_y(y_u z_v-z_u y_v)-C_x(z_u x_v-x_u z_v)\\
+                  &=z_v(C_x x_u+C_y y_u)-z_u(C_x x_v+C_y y_v)\\
+                  &\overset{(7),(8)}{=}z_v(\rho_u-C_z z_u)-z_u(\rho_v-C_z z_v)\\
+                  &=\rho_u z_v-\rho_v z_u-\underbrace{C_z z_u z_v+C_z z_u z_v}_{=0}\\
+                  &=\rho_u z_v-\rho_v z_u
+                \end{align*}
+                </p>
+
+                
+                
+                
+                <p>
+                  Entonces, haciendo un resumen hasta este momento tenemos que el lado 
+                  derecho de \eqref{Aux4:Stokes} es:
+                  
+                  \[
+                    \int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv
+                    =\int_{\mathcal{R}}(\rho_u z_v-\rho_v z_u)\,du\,dv
+                  \]
+
+                </p>
+                <p>
+
+                  <b>Observación:</b> $\dfrac{\partial}{\partial u}(\rho z_v)-\dfrac{\partial}{\partial v}(\rho z_u)=\rho_u z_v-\rho_v z_u$.
+                  <b>Razón:</b>
+                  \begin{align*}
+                    \frac{\partial}{\partial u}(\rho z_v)-\frac{\partial}{\partial v}(\rho z_u)
+                    &=\rho\, z_{vu}+\rho_u z_v-\bigl(\rho\, z_{uv}+\rho_v z_u\bigr)\\
+                    &=\rho\, z_{vu}+\rho_u z_v-\rho\, z_{uv}-\rho_v z_u\\
+                    &=\rho_u z_v-\rho_v z_u.
+                  \end{align*}
+                  La úlltima igualdad se debe a que, si \(r(u,v)=(x(u,v),y(u,v),z(u,v))\) 
+                  es de clase \(C^2\), 
+                  entonces \(z_{uv}=z_{vu}\) (Teorema de las derivadas cruzadas), 
+                  por lo que los términos \(\rho z_{vu}\) y \(\rho z_{uv}\) se cancelan. 
+                </p>
+                <p>
+                  Fin Observación.
+                </p>
+                <p>
+                  Se sigue:
+                  \[
+                    \int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv
+                    =\int_{\mathcal{R}}\frac{\partial}{\partial u}(\rho z_v)-\frac{\partial}{\partial v}(\rho z_u)\,du\,dv.
+                  \]
+
+                  Sean $P=\rho z_u$, $Q=\rho z_v$ (ambas son funciones clase $C^1$ en $\mathcal{R}$; aquí es dónde usamos $r$ es de clase $C^2$).
+
+                  Del Teorema de Green se sigue que:
+                  \[
+                    \int_{\mathcal{R}}\partial_u Q-\partial_v P\,du\,dv=\int_{\partial\mathcal{R}}P\,du+Q\,dv.
+                  \]
+                  Entonces hemos podido pasar de una integral 2-dim. en \eqref{Aux4:Stokes} a una 1-dim.:
+                  \[
+                    \underbrace{\int_{\mathcal{R}}\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv}_{\text{integral 2-dim.}}
+                    =\underbrace{\int_{\partial\mathcal{R}}(\rho z_u)\,du+(\rho z_v)\,dv}_{\text{integral 1-dim.}}
+                  \]
+
+                </p>
+                <p>
+                  Ahora nos enfocamos en 
+                  \[
+                  \int_{\partial\mathcal{R}}(\rho z_u)\,du+(\rho z_v)\,dv
+                  \]
+                  para probar que es igual al lado izquierdo de \eqref{Aux4:Stokes}.
+                </p>
+                
+                <p>
+                  
+                    Sea $\gamma(t)=(u(t),v(t))$, $t\in[\alpha,\beta]$, parametrizaci\'on de $\partial\mathcal{R}$. Entonces
+                    \begin{align*}
+                      \int_{\partial\mathcal{R}}(\rho z_u)\,du+(\rho z_v)\,dv
+                      &=\int_\alpha^\beta\rho(\gamma(t))\,z_u(\gamma(t))\,u'(t)\,dt
+                      +\int_\alpha^\beta\rho(\gamma(t))\,z_v(\gamma(t))\,v'(t)\,dt\\
+                      &=\int_\alpha^\beta\rho(\gamma(t))\bigl[z_u(\gamma(t))\,u'(t)+z_v(\gamma(t))\,v'(t)\bigr]dt.
+                    \end{align*}
+
+                </p>
+                <p>
+                  Notamos:
+                  \begin{align*}
+                    \rho(\gamma(t))&=(C\circ r)(\gamma(t))=C\bigl(r(\gamma(t))\bigr)=C(\delta(t)),\\
+                    \delta(t)&=r(\gamma(t))=r\bigl(u(t),v(t)\bigr),\\
+                    \delta(t)&=\bigl(\delta_1(t),\delta_2(t),\delta_3(t)\bigr),\\
+                    \delta_3'(t)&=\frac{\partial z}{\partial u}\frac{\partial u}{\partial t}+\frac{\partial z}{\partial v}\frac{\partial v}{\partial t}=z_u\cdot u'+z_v\cdot v'.
+                  \end{align*}
+                  Entonces:
+                  \begin{eqnarray*}
+                    \int_\alpha^\beta\rho(\gamma(t))\bigl[z_u(\gamma(t))\,u'(t)+z_v(\gamma(t))\,v'(t)\bigr]dt
+                    &=& \int_\alpha^\beta C(\delta(t))\,\delta_3'(t)\,dt\\
+                    &\overset{\text{def.integral de línea}}{=}&\int_{\partial S}C\,dz.
+                  \end{eqnarray*}
+
+                </p>
+                <p>
+                  Finalmente, juntando las identidades de la integral 2-dim. y la integral 
+                  1-dim. tenemos:
+
+                  \begin{eqnarray*}
+                    \int_S\left(C_y\jac{y,z}{u,v}-C_x\jac{z,x}{u,v}\right)du\,dv 
+                    &=&\int_{\mathcal{R}}\frac{\partial}{\partial u}(\rho z_v)-\frac{\partial}{\partial v}(\rho z_u)\,du\,dv\\
+                    &=&\int_{\partial\mathcal{R}}(\rho z_u)\,du+(\rho z_v)\,dv\\
+                    &=&\int_\alpha^\beta\rho(\gamma(t))\bigl[z_u(\gamma(t))\,u'(t)+z_v(\gamma(t))\,v'(t)\bigr]dt\\
+                    &=&\int_{\partial S}C\,dz.
+                  \end{eqnarray*}
+                  lo cual concluye la prueba de \eqref{Aux4:Stokes}.
+                </p>
+            </div>
+
+          <button class="respButton hvr-grow"> Demostración en video (notación de formas) </button>
             <div class="resp-box">
               <div class="video flexbox">
                 <a href="https://youtu.be/rckORZhu1e4" target="_blank"> Video </a>
@@ -1200,6 +1441,19 @@
       </div>-->
 
 
+<div class="teorema-box">
+  <h2 class="number-title"> Teorema </h2>
+  <p>
+    Sea \(U\subseteq \mathbb{R}^3\) un abierto y convexo. 
+  </p>
+  <p>
+    Supongamos que \(\mathbb{F}:U\to \mathbb{R}^3\) un campo clase 
+    \(C^1\) tal que \(\nabla \times \mathbb{F}=0\). Entonces 
+    \(\mathbb{F}\) es conservativo. 
+  </p>
+
+</div>
+
 
       <div class="nota-box">
           <h2 class="number-title"> Integral con respecto al área </h2>
@@ -1259,18 +1513,6 @@
     </div>
 
 
-<div class="teorema-box">
-  <h2 class="number-title"> Teorema </h2>
-  <p>
-    Sea \(U\subseteq \mathbb{R}^3\) un abierto y convexo. 
-  </p>
-  <p>
-    Supongamos que \(\mathbb{F}:U\to \mathbb{R}^3\) un campo clase 
-    \(C^1\) tal que \(\nabla \times \mathbb{F}=0\). Entonces 
-    \(\mathbb{F}\) es conservativo. 
-  </p>
-
-</div>
 
 
       <div class="ejercicio-box">
