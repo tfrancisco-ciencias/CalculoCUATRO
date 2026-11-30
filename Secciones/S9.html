@@ -137,30 +137,9 @@
 </div>
 
 
-<div class="ejercicio-box">
-  <h2 class="number-title"> Ejercicio</h2>
-  <p>
-    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo diferenciable en \(U\). Por 
-    \(D_p\mathbb{F}\) denotamos la matriz de derivadas parciales de \(\mathbb{F}\)
-    en el punto \(p\).
-  </p>
-  <ol>
-    <li>
-      La traza de una matriz se define como la suma de los elementos de la diagonal. 
-      Prueba que \((\nabla \cdot \mathbb{F})(p)\) es la traza de \(D_p\mathbb{F}\).
-    </li>
-    <li>
-      La parte anti-simétrica de una matriz \(A\) se define como 
-      \(\frac{1}{2}(A^t-A^t)\). Prueba que para \(A=D_p\mathbb{F}\) 
-      las componentes de \((\nabla \times \mathbb{F})(p)\) se obtienen de 
-      \(A^t-A^t\).
-    </li>
-  </ol>
-
-</div>
 
 <div class="teorema-box">
-  <h2 class="number-title"> Teorema de Gauss </h2>
+  <h2 class="number-title"> Teorema de Gauss (ó Teorema de la divergencia)</h2>
 
   <p>
     Sea \(\mathcal{S}\subset \mathbb{R}^3\) una 
@@ -192,7 +171,7 @@
     Si \(\mathcal{S}\) tiene la orientación del vector normal apuntando hacia afuera
     entonces 
     \[
-    \int_V (\nabla \cdot \mathbb{F})dx\otimes dy\otimes dz = \int_{\mathcal{S}} \mathbb{F}\cdot d\mathcal{S}
+    \int_V (\nabla \cdot \mathbb{F})dxdydz = \int_{\mathcal{S}} \mathbb{F}\cdot d\mathcal{S}
     \]
   </p>
 <p>
@@ -200,7 +179,7 @@
     fronteras lo anterior lo podemos escribir como \(\partial V = \mathcal{S}\) y el resultado 
     se puede reescribir como 
     \[
-    \int_V (\nabla \cdot \mathbb{F})dx\otimes dy\otimes dz = \int_{\partial V } \mathbb{F}\cdot d\partial V
+    \int_V (\nabla \cdot \mathbb{F})dxdydz = \int_{\partial V } \mathbb{F}\cdot d\partial V
     \]
     lo cual muestra las similitudes con el Teorema de Green y el Teorema de Stokes.
 </p>
@@ -211,8 +190,492 @@
   El teorema sigue siendo válido si suponemos que  \(\mathcal{S}\) se una superficie suave a trozos, 
   orientable, cerrada, simple (como por ejemplo un cubo).
 </p>
+
+<button class="respButton hvr-grow"> Demostración  </button>
+<div class="resp-box">
+
+<h3> Caso 1.</h3>
+<p>
+  Se demostrará cuando $V$ se puede ver al mismo tiempo 
+  como una región del tipo I, II y III. Por ejemplo: esferas, cubos.</p>
+</p>
+
+
+
+<p>Debemos de probar:</p>
+$$\int_V\text{div}(\mathbb{F})\,dV=\int_{\mathcal{S}}\mathbb{F}\cdot dS$$
+<p>lo cual se puede reescribir como:</p>
+\begin{align*}
+\int_V(\partial_x A+\partial_y B+\partial_z C)\,dV
+&=\int_{\mathcal{S}}(A,B,C)\cdot dS.
+\end{align*}
+
+<p>Tomando combinaciones de $A,B,C$ iguales a cero la identidad anterior equivale a 
+  probar las tres siguientes:</p>
+\begin{align*}
+\int_V\partial_x A\,dV&=\int_{\mathcal{S}}(A,0,0)\cdot dS &&\to\ \text{región tipo III}\\
+\int_V\partial_y B\,dV&=\int_{\mathcal{S}}(0,B,0)dS &&\to\ \text{región tipo II}\\
+\int_V\partial_z C\,dV&=\int_{\mathcal{S}}(0,0,C) dS &&\to\ \text{región tipo I}
+\end{align*}
+
+<h4>Caso $\partial_z C$</h4>
+<p><b>P.D.</b></p>
+$$\int_V\partial_z C\,dV=\int_{\mathcal{S}}(0,0,C)\cdot dS.$$
+<p>Suponemos $V$ es de tipo I:</p>
+$$V=\{(x,y,z)\mid (x,y)\in R,\ g(x,y)\le z\le h(x,y)\}.$$
+<p>Orientación: $\mathbf{n}$ apuntando hacia afuera.</p>
+
+<figure>
+<svg viewBox="0 0 360 320" role="img" aria-label="Región tipo I: sólido V entre las superficies z = g(x,y) y z = h(x,y) sobre la región R del plano xy, con normales exteriores">
+  <defs>
+    <marker id="arrAxis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0.5,0.8 L7,4 L0.5,7.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </marker>
+    <marker id="arrN" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0.5 L8,4.5 L0,8.5 z" fill="#b03a2e"/>
+    </marker>
+    <linearGradient id="gradH" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5fa8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2b5fa8" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="gradR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4aa8" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#7a4aa8" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .lbl  { font: italic 15px Georgia, 'Times New Roman', serif; fill: currentColor; }
+    .lblh { font: italic 14px Georgia, 'Times New Roman', serif; fill: #2b5fa8; }
+    .lblg { font: italic 14px Georgia, 'Times New Roman', serif; fill: #b0307c; }
+    .lblr { font: italic 16px Georgia, 'Times New Roman', serif; fill: #7a4aa8; }
+    .nrm  { font: italic bold 15px Georgia, 'Times New Roman', serif; fill: #b03a2e; }
+    @media (prefers-color-scheme: dark) {
+      .lblh { fill: #7fb0f0; } .lblg { fill: #e58ac0; } .lblr { fill: #c9a0f0; }
+    }
+  </style>
+
+  <!-- ejes -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none" marker-end="url(#arrAxis)">
+    <line x1="150" y1="258" x2="150" y2="30"/>
+    <line x1="150" y1="258" x2="338" y2="258"/>
+    <line x1="150" y1="258" x2="92"  y2="296"/>
+  </g>
+  <text class="lbl" x="144" y="32" text-anchor="end">z</text>
+  <text class="lbl" x="344" y="262">y</text>
+  <text class="lbl" x="86"  y="308" text-anchor="end">x</text>
+
+  <!-- región R en el plano xy -->
+  <path d="M85,258 C95,240 150,232 195,234 C245,236 290,246 288,262 C286,280 230,288 180,286 C130,284 78,276 85,258 Z"
+        fill="url(#gradR)" stroke="#7a4aa8" stroke-width="2.2" stroke-linejoin="round"/>
+  <text class="lblr" x="215" y="272">R</text>
+
+  <!-- paredes laterales (silueta del cilindro sobre ∂R) -->
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6">
+    <line x1="85"  y1="100" x2="85"  y2="258"/>
+    <line x1="288" y1="88"  x2="288" y2="262"/>
+    <line x1="180" y1="122" x2="180" y2="286" opacity=".5"/>
+  </g>
+
+  <!-- g: parte trasera (oculta) -->
+  <path d="M85,188 C95,172 150,164 195,167 C245,170 290,180 288,196"
+        fill="none" stroke="#b0307c" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
+  <!-- g: curva de nivel de la superficie (oculta, forma de cuenco) -->
+  <path d="M112,190 C150,214 228,218 262,196"
+        fill="none" stroke="#b0307c" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+  <!-- g: parte frontal -->
+  <path d="M288,196 C286,214 232,224 180,222 C130,220 78,210 85,188"
+        fill="none" stroke="#b0307c" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- V -->
+  <text class="lbl" x="196" y="170" style="font-size:18px">V</text>
+
+  <!-- h: superficie superior (cúpula) -->
+  <path d="M85,100 C95,72 150,52 200,60 C250,68 292,70 288,88 C285,112 232,126 180,122 C130,118 78,126 85,100 Z"
+        fill="url(#gradH)" stroke="#2b5fa8" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- h: curvas de nivel que dan relieve -->
+  <path d="M108,100 C140,70 225,68 262,92" fill="none" stroke="#2b5fa8" stroke-width="1" opacity=".6"/>
+  <path d="M122,108 C160,92 222,94 255,102" fill="none" stroke="#2b5fa8" stroke-width="1" opacity=".5"/>
+  <path d="M150,84 C175,76 215,76 238,86"  fill="none" stroke="#2b5fa8" stroke-width="1" opacity=".4"/>
+
+  <!-- normales exteriores -->
+  <g stroke="#b03a2e" stroke-width="2" fill="none" marker-end="url(#arrN)">
+    <line x1="190" y1="80"  x2="190" y2="34"/>                          <!-- arriba -->
+    <line x1="85"  y1="150" x2="44"  y2="150"/>                         <!-- izquierda -->
+    <line x1="288" y1="142" x2="330" y2="142"/>                         <!-- derecha -->
+    <line x1="170" y1="208" x2="170" y2="250" stroke-dasharray="4 3"/>  <!-- abajo (sobre g) -->
+  </g>
+  <g fill="#b03a2e">
+    <circle cx="190" cy="80"  r="2.2"/>
+    <circle cx="85"  cy="150" r="2.2"/>
+    <circle cx="288" cy="142" r="2.2"/>
+    <circle cx="170" cy="208" r="2.2"/>
+  </g>
+  <text class="nrm" x="197" y="42">n</text>
+  <text class="nrm" x="38"  y="144" text-anchor="end">n</text>
+  <text class="nrm" x="334" y="136">n</text>
+  <text class="nrm" x="177" y="244">n</text>
+
+  <!-- etiquetas de las superficies -->
+  <text class="lblh" x="296" y="80">z = h(x, y)</text>
+  <text class="lblg" x="296" y="214">z = g(x, y)</text>
+</svg>
+<figcaption>Región tipo I: $V=\{(x,y,z)\mid (x,y)\in R,\ g(x,y)\le z\le h(x,y)\}$, con la normal $\mathbf{n}$ apuntando hacia afuera.</figcaption>
+</figure>
+
+<h4>Integral de volumen</h4>
+<p>Usando que $V$ región tipo I:</p>
+\begin{align*}
+\int_V\partial_z C(x,y,z)\,dV
+&=\int_R\left(\int_{g(x,y)}^{h(x,y)}\partial_z C\,dz\right)dxdy\\
+&\overset{\text{T.F.C.}}{=}\int_R\Big(C(x,y,h(x,y))-C(x,y,g(x,y))\Big)dxdy.
+\end{align*}
+
+
+<h4>Integral de superficie</h4>
+<p>La frontera se descompone en $\mathcal{S}=\mathcal{S}_1\cup\mathcal{S}_0\cup\mathcal{S}_2$, 
+  donde $\mathcal{S}_1$ es la gráfica de $g$ (abajo), $\mathcal{S}_2$ es 
+  la gráfica de $h$ (arriba) y $\mathcal{S}_0$ es la pared lateral. 
+  Si $i\neq j$, $\mathcal{S}_i\cap\mathcal{S}_j$ tiene contenido cero. 
+  Entonces</p>
+\begin{eqnarray*} 
+\int_{\mathcal{S}}(0,0,C) \cdot dS&=& \int_{\mathcal{S}_1}(0,0,C)\cdot d\mathcal{S}_1\\
+&+& \int_{\mathcal{S}_0}(0,0,C)\cdot d\mathcal{S}_0\\
+&+& \int_{\mathcal{S}_2}(0,0,C) \cdot d\mathcal{S}_2.
+\end{eqnarray*}
+
+<h4>Parametrización de $\mathcal{S}_1$:</h4>
+$$r_1:R\to\mathbb{R}^3,\qquad r_1(x,y)=(x,y,g(x,y)).$$
+<p>Orientación:</p>
+$$\partial_x r_1\times\partial_y r_1=(-\partial_x g,\,-\partial_y g,\,1).$$
+<p>Este vector apunta hacia adentro (hacia arriba, dentro de $V$), así que
+  la integral de superficie con ésta parametrización es (notar el signo):
+</p>
+\begin{align*}
+\int_{\mathcal{S}_1}(0,0,C)dS_1
+&=-\int_R C(r_1(x,y))\cdot\begin{vmatrix}\partial_x x&\partial_x y\\ \partial_y x&\partial_y y\end{vmatrix}dxdy\\
+&=-\int_R C(x,y,g(x,y))\,dxdy.
+\end{align*}
+
+
+<h5>Parametrización de $\mathcal{S}_2$:</h5>
+$$r_2:R\to\mathbb{R}^3,\qquad r_2(x,y)=(x,y,h(x,y)).$$
+<p>Orientación:</p>
+$$\partial_x r_2\times\partial_y r_2=(-\partial_x h,\,-\partial_y h,\,1).$$
+El vector apunta hacia afuera, entoces:
+\begin{align*}
+\int_{\mathcal{S}_2}(0,0,C)\cdot dS_2
+&=\int_R C(r_2(x,y))\begin{vmatrix}\partial_x x&\partial_x y\\ \partial_y x&\partial_y y\end{vmatrix}dxdy\\
+&=\int_R C(x,y,h(x,y))\,dxdy.
+\end{align*}
+
+
+<h4>Pared lateral $\mathcal{S}_0$</h4>
+<p><b>Afirmación:</b></p>
+$$\int_{\mathcal{S}_0}(0,0,C)\cdot dS_0=0.$$
+<p><i>Parametrización.</i> 
+  <p>
+    Sea $\gamma:[a,b]\to\mathbb{R}^2$, $\gamma(t)=(x(t),y(t))$, una 
+    parametrización de $\partial R$.
+  </p>
+   <p>
+    Definimos 
+    $$r_3(t,s)=(x(t),y(t),s),\qquad (t,s)\in[a,b]\times\{\,g(\gamma(t))\le s\le h(\gamma(t))\,\}=:T.$$
+  </p>
+<p>Entonces</p>
+$$\begin{vmatrix}\partial_t x(t)&\partial_t y(t)\\ \partial_s x(t)&\partial_s y(t)\end{vmatrix}=\begin{vmatrix}\partial_t x(t)&\partial_t y(t)\\ 0&0\end{vmatrix}=0,$$
+Por lo que 
+\begin{eqnarray*} 
+\int_{\mathcal{S}_0}(0,0,C)\cdot dS_0&=& \int_{T} C(r_3(t,s))\begin{vmatrix}\partial_t x(t)&\partial_t y(t)\\ \partial_s x(t)&\partial_s y(t)\end{vmatrix}dsdt=0.
+\end{eqnarray*}
+
+
+
+<h5>Conclusión</h5>
+\begin{align*}
+\int_V\partial_z C dV
+&=\int_R\Big(C(x,y,h(x,y))-C(x,y,g(x,y))\Big)dx dy\\
+&=\int_{\mathcal{S}}(0,0,C)\cdot dS
+\end{align*}
+
+<h3> Caso general </h3>
+<p>
+  Si dividimos $V$ en cubitos $\{C_i\}_{i=1}^N$, que cubren casi todo $V$ y 
+  que comparten caras, en cada cara compartida las normales exteriores de los dos 
+  cubitos son opuestas, así que sus flujos se cancelan y sólo sobrevive el flujo por 
+  la frontera exterior. 
+</p>
+  
+
+<p>
+
+\begin{align*}
+\int_V\text{div}(\mathbb{F})dV
+&\approx\sum_{i=1}^{N}\int_{C_i}\text{div}\mathbb{F}dC_i\\
+&=\sum_{i=1}^{N}\int_{\partial C_i}\mathbb{F}\cdot d\partial C_i
+\qquad\text{(caso que hicimos: Gauss en cada cubito)}\\
+&=\int_{\partial\left(\bigcup_{i=1}^{N}C_i\right)}\mathbb{F}\cdot d\partial\!\left(\bigcup_{i=1}^{N}C_i\right)
+\qquad\text{(las caras interiores se cancelan)}\\
+&\approx\int_{\partial V}\mathbb{F}\cdot d\partial V.
+\end{align*}
+</p>
+</div>
 </div>
 
+
+<div class="info-box">
+  <h2 class="number-title"> Ejemplo </h2>
+  <p>Comprueba el Teorema de Gauss para los siguientes volúmenes y campo:
+    
+<ul>
+  <li>$V=[0,1]\times[0,1]\times[0,1]$ donde $\partial V$ está orientada con el vector normal apuntando hacia afuera.</li>
+  <li>  $\mathbb{F}(x,y,z)=(Ax,By,Cz)$, donde $A,B,C$ son constantes.</p></li>
+</ul>
+
+
+<figure>
+<svg viewBox="0 0 320 280" role="img" aria-label="Cubo unitario [0,1]^3 con normales exteriores en las caras x=1, y=1 y z=1">
+  <defs>
+    <marker id="arrAxis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0.5,0.8 L7,4 L0.5,7.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </marker>
+    <marker id="arrN" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0.5 L8,4.5 L0,8.5 z" fill="#b03a2e"/>
+    </marker>
+  </defs>
+
+  <style>
+    .lbl  { font: italic 14px Georgia, 'Times New Roman', serif; fill: currentColor; }
+    .vtx  { font: 11px Georgia, 'Times New Roman', serif; fill: currentColor; opacity: .75; }
+    .nrm  { font: italic bold 15px Georgia, 'Times New Roman', serif; fill: #b03a2e; }
+  </style>
+
+  <!-- caras visibles (sombreado suave) -->
+  <polygon points="110,80 220,80 170,118 60,118" fill="currentColor" fill-opacity=".05"/>   <!-- z = 1 -->
+  <polygon points="220,190 220,80 170,118 170,228" fill="currentColor" fill-opacity=".11"/> <!-- y = 1 -->
+  <polygon points="60,228 170,228 170,118 60,118" fill="currentColor" fill-opacity=".17"/>  <!-- x = 1 -->
+
+  <!-- ejes (pasan por las aristas ocultas) -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none" marker-end="url(#arrAxis)">
+    <line x1="110" y1="190" x2="110" y2="48"/>
+    <line x1="110" y1="190" x2="256" y2="190"/>
+    <line x1="110" y1="190" x2="42"  y2="241"/>
+  </g>
+
+  <!-- aristas visibles del cubo -->
+  <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none">
+    <polyline points="60,228 170,228 220,190"/>
+    <polyline points="60,228 60,118 110,80 220,80 220,190"/>
+    <polyline points="60,118 170,118 220,80"/>
+    <line x1="170" y1="228" x2="170" y2="118"/>
+  </g>
+
+  <!-- normales exteriores -->
+  <g stroke="#b03a2e" stroke-width="2" fill="none" marker-end="url(#arrN)">
+    <line x1="115" y1="173" x2="80"  y2="200"/>   <!-- x = 1 : (1,0,0) -->
+    <line x1="195" y1="154" x2="244" y2="154"/>   <!-- y = 1 : (0,1,0) -->
+    <line x1="140" y1="99"  x2="140" y2="52"/>    <!-- z = 1 : (0,0,1) -->
+  </g>
+  <g fill="#b03a2e">
+    <circle cx="115" cy="173" r="2"/>
+    <circle cx="195" cy="154" r="2"/>
+    <circle cx="140" cy="99"  r="2"/>
+  </g>
+  <text class="nrm" x="68"  y="214" text-anchor="end">n</text>
+  <text class="nrm" x="250" y="158">n</text>
+  <text class="nrm" x="147" y="58">n</text>
+
+  <!-- etiquetas de ejes -->
+  <text class="lbl" x="106" y="46" text-anchor="end">z</text>
+  <text class="lbl" x="260" y="194">y</text>
+  <text class="lbl" x="34"  y="250" text-anchor="end">x</text>
+
+  <!-- vértices -->
+  <circle cx="110" cy="190" r="2" fill="currentColor"/>
+  <text class="vtx" x="102" y="205" text-anchor="end">0</text>
+  <text class="vtx" x="104" y="76"  text-anchor="end">(0,0,1)</text>
+  <text class="vtx" x="226" y="206">(0,1,0)</text>
+  <text class="vtx" x="68"  y="244">(1,0,0)</text>
+  <text class="vtx" x="176" y="112">(1,1,1)</text>
+</svg>
+<figcaption>Cubo $[0,1]^3$ con normales exteriores $\mathbf{n}$ en las caras $x=1$, $y=1$ y $z=1$. En las caras ocultas $x=0$, $y=0$, $z=0$ las normales son $-\mathbf{e}_1$, $-\mathbf{e}_2$, $-\mathbf{e}_3$.</figcaption>
+</figure>
+
+
+<button class="respButton hvr-grow"> Solución </button>
+<div class="resp-box">
+
+<h4>Integral de volumen</h4>
+\begin{eqnarray*}
+\int_V\text{div}(\mathbb{F})\,dV&=&\int_V(A+B+C)\,dV\\
+&=&A+B+C.
+\end{eqnarray*}
+
+<h4>Integral de superficie</h4>
+$$\int_{\partial V}\mathbb{F}\cdot d\partial V=\sum_{i=1}^{6}\int_{\mathcal{S}_i}\mathbb{F}\cdot d\mathcal{S}_i,$$
+<p>donde $\mathcal{S}_i$ son las 6 caras del cubo.</p>
+
+<h4>Cara $\mathcal{S}_1$ (plano $z=0$)</h4>
+<p>Consideremos la parametrización dada por:</p>
+$$\mathbb{r}(x,y)=(x,y,0),\qquad 0\le x\le1,\ 0\le y\le1.$$
+<p>Orientación:</p>
+$$\partial_x \mathbb{r}\times\partial_y \mathbb{r}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&0&0\\ 0&1&0\end{vmatrix}=(0,0,1).$$
+<p>Esta normal apunta hacia adentro del cubo (la cara está abajo), así que, tomando en cuenta la orientación:</p>
+\begin{align*}
+\int_{\mathcal{S}_1}\mathbb{F}\cdot d\mathcal{S}_1
+&=-\int_{[0,1]\times[0,1]}\mathbb{F}(r(x,y))\cdot(\partial_x r\times\partial_y r)\,dx dy\\
+&=-\int_{[0,1]\times[0,1]}\mathbb{F}(x,y,0)\cdot(0,0,1)\,dx dy\\
+&=-\int_{[0,1]\times[0,1]}(Ax,By,0)\cdot(0,0,1)\,dx dy\\
+&=0.
+\end{align*}
+
+<p>
+  Nota para las siguientes caras vamos a omitir las parametrizaciones 
+  pues son similares y lo escencial que necesitamos son los vectores normales 
+  que se obtienen como $\mathbf{n}=\partial_u \mathbb{r}\times \partial_v \mathbb{r}$.
+</p>
+
+<h4>Caras $\mathcal{S}_2$  (plano $y=0$)</h4>
+<p>En $\mathcal{S}_2$ ($y=0$) la normal exterior es $\mathbf{n}=(0,-1,0)$. Entonces:</p>
+\begin{align*}
+\int_{\mathcal{S}_2}(Ax,By,Cz)\cdot d\mathcal{S}_2
+&=\int_{\mathcal{S}_2}(Ax,0,Cz)\cdot d\mathcal{S}_2\\
+&=\int_{[0,1]\times[0,1]}(Ax,0,Cz)\cdot(0,-1,0)\,dx dy\\
+&=0.
+\end{align*}
+<h4> Cara $\mathcal{S}_3$ (plano $x=0$) </h4>
+<p>En $\mathcal{S}_3$ ($x=0$) la normal exterior es $\mathbf{n}=(-1,0,0)$. Entonces: :</p>
+\begin{align*}
+\int_{\mathcal{S}_3}(Ax,By,Cz)\cdot d\mathcal{S}_3&=\int_{\mathcal{S}_3}(0,By,Cz)\cdot(-1,0,0)\,d\mathcal{S}_3\\
+&=0.
+\end{align*}
+
+<h4>Cara $\mathcal{S}_4$ (plano $z=1$)</h4>
+En $\mathcal{S}_4$ la normal es $\mathbf{n}=(0,0,1)$. Entonces:
+Entonces:
+\begin{align*}
+\int_{\mathcal{S}_4}\mathbb{F}\cdot d\mathcal{S}_4
+&=\int_{[0,1]\times[0,1]}\mathbb{F}(x,y,1)\cdot(0,0,1)\,dx dy\\
+&=\int_{[0,1]\times[0,1]}(Ax,By,C)\cdot(0,0,1)\,dx dy\\
+&=\int_{[0,1]\times[0,1]}C\,dx dy=C.
+\end{align*}
+
+<h4>Caras $\mathcal{S}_5$ (plano $x=1$ ) </h4>
+<p>En $\mathcal{S}_5$ la normal es $\mathbf{n}=(1,0,0)$. Entonces </p>
+\begin{align*} 
+\int_{\mathcal{S}_5}\mathbb{F}\cdot d\mathcal{S}_5& =\int_{\mathcal{S}_5}(A,By,Cz)\cdot(1,0,0)\,d\mathcal{S}_5\\
+&=\int_{[0,1]\times [0,1]} Adxdy\\
+&=A.
+\end{align*}
+<h4 >Cara $\mathcal{S}_6$ (plano $y=1$)</h4>
+<p>En $\mathcal{S}_6$ la normal es $\mathbf{n}=(0,1,0)$. Entonces:</p>
+\begin{align*} 
+\int_{\mathcal{S}_6}\mathbb{F}\cdot d\mathcal{S}_6&= \int_{\mathcal{S}_6}(Ax,B,Cz)\cdot (0,1,0)d\mathcal{S}_6\\
+&= \int_{[0,1]\times [0,1]} Bdxdy \\
+&= B
+\end{align*}
+
+<p><b>Por lo tanto</b></p>
+$$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathbb{F})\,dV.\ \checkmark$$
+</div>
+</div>
+
+
+
+
+<div class="nota-box">
+  <h2 class="number-title"> Nota </h2>
+  <h3> Generalizaciones del Teorema de Gauss </h3>
+  <p>
+    Como en el caso del Teorema de Green tenemos una generalización 
+    muy similar.
+  </p>
+  <p>
+    Supongamos que \(S\) es una superficie suave a trozos, orientable, cerrada simple y sea 
+    \(V\) la región que encierra . Supongamos que \(S_1,\dots, S_n\) son superficies suaves a trozos,
+    orientables, cerradas y simples con \(S_i \subset V\), \(i=1,\dots, n\). Sean \(V_i\)
+    las regiones encerradas por \(S_i\) y sea  
+    \(W\) la región de los puntos que estás en \(V\) pero no  \(V_i\),
+    es decir \(W=V\cap \cap_{i=1}^n V_i^c\). 
+  </p>
+  <p>
+    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo clase \(C^1\) con \(W \subset U\).
+  </p>
+  <p>
+    Si las superficies están orientadas con el vector normal que apunta hacia afuera entonces 
+    \[
+    \int_{W}div(\mathbb{F})dxdydz= \int_{S}\mathbb{F}\cdot dS-\sum_{i=1}^n \int_{S_i}\mathbb{F}\cdot dS_i
+    \]
+  </p>
+
+</div>
+
+<div class="teorema-box">
+  <h2 class="number-title"> Teorema </h2>
+  <p>
+    Sea \(S\) una superficie suave a trozos, orientable, cerrada, simple  con \((0,0,0)\notin S\) y sea 
+    \(V\) la región encerrada por \(S\).
+  </p>
+  <p>
+    Denotamos \(\mathbb{I}(x,y,z)=(x,y,z)\). Entonces 
+    \begin{eqnarray*} 
+    \int_{S} \frac{1}{\|\mathbb{I}\|^3}\mathbb{I} \cdot dS = 
+    \left\{ 
+      \begin{array}{cc}
+        0 & (0,0,0)\notin V \\
+        4\pi & (0,0,0)\in V
+      \end{array}
+    \right.
+    \end{eqnarray*}
+  </p>
+
+</div>
+
+
+
+
+
+<div class="teorema-box">
+  <h2 class="number-title" id="Teo:InterpretacionDiv"> Teorema  </h2>
+  <p>
+    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo vectorial clase \(C^1\) en \(U\).
+  </p>
+  <p>
+    Sea \(p\in U\) fijo y arbitrario. Por \(V(t)\) denotamos la bola cerrada 
+    de radio \(t\) centrada en \(p\), por \(|V(t)|\) denotamos 
+    el volumen de \(V(t)\) y por   \(S(t)\) denotamos su frontera.
+  </p>
+  <p>
+    Entonces 
+    \[
+    div(F)(a)=\lim_{t\to 0} \frac{1}{|V(t)|}\int_{S(t)} \mathbb{F}\cdot dS
+    \]
+  </p>
+
+</div>
+
+
+<div class="ejercicio-box">
+  <h2 class="number-title"> Ejercicio</h2>
+  <p>
+    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo diferenciable en \(U\). Por 
+    \(D_p\mathbb{F}\) denotamos la matriz de derivadas parciales de \(\mathbb{F}\)
+    en el punto \(p\).
+  </p>
+  <ol>
+    <li>
+      La traza de una matriz se define como la suma de los elementos de la diagonal. 
+      Prueba que \((\nabla \cdot \mathbb{F})(p)\) es la traza de \(D_p\mathbb{F}\).
+    </li>
+    <li>
+      La parte anti-simétrica de una matriz \(A\) se define como 
+      \(\frac{1}{2}(A^t-A^t)\). Prueba que para \(A=D_p\mathbb{F}\) 
+      las componentes de \((\nabla \times \mathbb{F})(p)\) se obtienen de 
+      \(A^t-A^t\).
+    </li>
+  </ol>
+
+</div>
 
 <div class="ejercicio-box">
   <h2 class="number-title"> Ejercicio </h2>
@@ -290,25 +753,6 @@
 
 </div>
 
-<div class="teorema-box">
-  <h2 class="number-title" id="Teo:InterpretacionDiv"> Teorema  </h2>
-  <p>
-    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo vectorial clase \(C^1\) en \(U\).
-  </p>
-  <p>
-    Sea \(p\in U\) fijo y arbitrario. Por \(V(t)\) denotamos la bola cerrada 
-    de radio \(t\) centrada en \(p\), por \(|V(t)|\) denotamos 
-    el volumen de \(V(t)\) y por   \(S(t)\) denotamos su frontera.
-  </p>
-  <p>
-    Entonces 
-    \[
-    div(F)(a)=\lim_{t\to 0} \frac{1}{|V(t)|}\int_{S(t)} \mathbb{F}\cdot dS
-    \]
-  </p>
-
-</div>
-
 
 <div class="ejercicio-box">
   <h2 class="number-title"> Ejercicio </h2>
@@ -328,7 +772,7 @@
   </p>
   <ol>
     <li>
-      \(\int_{\mathcal{S}}\frac{\partial f}{\partial \mathbb{n}}d\mathcal{S}=\int_V \nabla^2 f dx\otimes dy\otimes dz\).
+      \(\int_{\mathcal{S}}\frac{\partial f}{\partial \mathbb{n}}d\mathcal{S}=\int_V \nabla^2 f dxdydz\).
     </li>
     <p></p>
     <li>
@@ -336,11 +780,11 @@
     </li>
     <p></p>
     <li>
-      \(\int_{\mathcal{S}} f \frac{\partial g}{\partial \mathbb{n}}d\mathcal{S}=\int_V f\nabla^2 g dx\otimes dy\otimes dz + \int_V \nabla f \cdot \nabla g dx\otimes dy\otimes dz\)
+      \(\int_{\mathcal{S}} f \frac{\partial g}{\partial \mathbb{n}}d\mathcal{S}=\int_V f\nabla^2 g dxdydz + \int_V \nabla f \cdot \nabla g dxdydz\)
     </li>
     <p></p>
     <li>
-      \(\int_{\mathcal{S}}\left( f\frac{\partial g}{\partial \mathbb{n}} - g \frac{\partial f}{\partial \mathbb{n}}\right)d\mathcal{S}=\int_V (f\nabla^2g- g\nabla^2f) dx\otimes dy\otimes dz\)
+      \(\int_{\mathcal{S}}\left( f\frac{\partial g}{\partial \mathbb{n}} - g \frac{\partial f}{\partial \mathbb{n}}\right)d\mathcal{S}=\int_V (f\nabla^2g- g\nabla^2f) dxdydz\)
     </li>
     <p></p>
     <li>
@@ -349,7 +793,7 @@
     </li>
     <p></p>
     <li>
-      \(\int_{\mathcal{S}} f\frac{\partial f}{\partial \mathbb{n}}d\mathcal{S}=\int_V \|\nabla f\|^2 dx\otimes dy\otimes dz\), si 
+      \(\int_{\mathcal{S}} f\frac{\partial f}{\partial \mathbb{n}}d\mathcal{S}=\int_V \|\nabla f\|^2 dxdydz\), si 
       \(f\) es armómica en \(V\).
     </li>
   </ol>
@@ -373,55 +817,6 @@
   </p>
 
 </div>
-
-<div class="nota-box">
-  <h2 class="number-title"> Nota </h2>
-  <h3> Generalizaciones del Teorema de Gauss </h3>
-  <p>
-    Como en el caso del Teorema de Green tenemos una generalización 
-    muy similar.
-  </p>
-  <p>
-    Supongamos que \(S\) es una superficie suave a trozos, orientable, cerrada simple y sea 
-    \(V\) la región que encierra . Supongamos que \(S_1,\dots, S_n\) son superficies suaves a trozos,
-    orientables, cerradas y simples con \(S_i \subset V\), \(i=1,\dots, n\). Sean \(V_i\)
-    las regiones encerradas por \(S_i\) y sea  
-    \(W\) la región de los puntos que estás en \(V\) pero no  \(V_i\),
-    es decir \(W=V\cap \cap_{i=1}^n V_i^c\). 
-  </p>
-  <p>
-    Sea \(\mathbb{F}:U\to \mathbb{R}^3\) un campo clase \(C^1\) con \(W \subset U\).
-  </p>
-  <p>
-    Si las superficies están orientadas con el vector normal que apunta hacia afuera entonces 
-    \[
-    \int_{W}div(\mathbb{F})dx\otimes dy\otimes dz= \int_{S}\mathbb{F}\cdot dS-\sum_{i=1}^n \int_{S_i}\mathbb{F}\cdot dS_i
-    \]
-  </p>
-
-</div>
-
-<div class="teorema-box">
-  <h2 class="number-title"> Teorema </h2>
-  <p>
-    Sea \(S\) una superficie suave a trozos, orientable, cerrada, simple  con \((0,0,0)\notin S\) y sea 
-    \(V\) la región encerrada por \(S\).
-  </p>
-  <p>
-    Denotamos \(\mathbb{I}(x,y,z)=(x,y,z)\). Entonces 
-    \begin{eqnarray*} 
-    \int_{S} \frac{1}{\|\mathbb{I}\|^3}\mathbb{I} \cdot dS = 
-    \left\{ 
-      \begin{array}{cc}
-        0 & (0,0,0)\notin V \\
-        4\pi & (0,0,0)\in V
-      \end{array}
-    \right.
-    \end{eqnarray*}
-  </p>
-
-</div>
-
 
 
 </body>
