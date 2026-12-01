@@ -56,6 +56,10 @@
         }
         
       </style>
+
+    <!-- This part is for images-->
+
+
   
     <!-- Top Menu  -->
 
@@ -609,6 +613,11 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     \int_{W}div(\mathbb{F})dxdydz= \int_{S}\mathbb{F}\cdot dS-\sum_{i=1}^n \int_{S_i}\mathbb{F}\cdot dS_i
     \]
   </p>
+  <p class="flexbox">
+    <img src="Images/Sec9-GeneralGauss.png" alt="Gauss generalizado" width="800px" height="500px">
+  </p>
+  
+
 
 </div>
 
@@ -630,6 +639,8 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     \right.
     \end{eqnarray*}
   </p>
+
+
 
 </div>
 
@@ -654,6 +665,92 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     \]
   </p>
 
+
+
+<button class="respButton hvr-grow"> Demostración </button>
+
+<div class="resp-box">
+
+
+<p>Empezamos notando que la divergencia es continua. Para esto, 
+  si $\mathbb{F}=(P,Q,R)$ es de clase $C^1$, las derivadas parciales 
+  $\partial P/\partial x$, $\partial Q/\partial y$ y $\partial R/\partial z$ 
+  son continuas en $U$. Por tanto 
+  $\text{div}(\mathbb{F})=\frac{\partial P}{\partial x}+
+  \frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$ 
+  es una función continua en $U$.
+</p>
+
+<p>
+  Ahora fijamos $p\in U$. Como $U$ es abierto, existe 
+  $r>0$ tal que la bola cerrada $\overline{B}_r(p)$ está contenida en $U$. 
+  Así, para $0 < t \leq  r $ se tiene $V(t)\subset U$ y el campo $\mathbb{F}$ es de 
+  clase $C^1$ en  $V(t)$.
+</p>
+
+
+
+<p> Debemos encontrar $\delta>0$ tal que:</p>
+\begin{eqnarray*}
+0 < t < \delta\;\Longrightarrow\;\left|\,\text{div}(\mathbb{F})(p)-\frac{1}{|V(t)|}\int_{S(t)}\mathbb{F}\cdot d\mathbf{S}\,\right|<\varepsilon.
+\end{eqnarray*}
+
+<p> 
+Para iniciar la prueba, por la continuidad de $\text{div}(\mathbb{F})$ en $p$, 
+existe $\delta_0>0$ tal que
+</p>
+$$\|p-q\|<\delta_0,\; q\in U\;\Longrightarrow\;\bigl|\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr|<\frac{\varepsilon}{2}.$$
+<p>
+<p>
+La $\delta$ que nos va a servir es:
+$$\delta=\min\{\delta_0,\;r\}.$$
+Sea ahora $0 < t < \delta$ arbitrario. Como $t < r $, se cumple $V(t)\subset U$. Además, si $q\in V(t)$ entonces $\|p-q\|\le t<\delta\le\delta_0$ y  
+en consecuencia:
+</p>
+\begin{equation}\label{Aux1:DivComoLimite} 
+\bigl|\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr|<\frac{\varepsilon}{2}\qquad\text{para todo } q\in V(t)
+\end{equation}
+
+
+</p>
+<p>
+Por otro lado, como $\text{div}(\mathbb{F})(p)$ es una constante (no depende de $q:=(x,y,z)$), 
+al integrarla  sobre $V(t)$ obtenemos:
+$$\text{div}(\mathbb{F})(p)\,|V(t)|=\int_{V(t)}\text{div}(\mathbb{F})(p)dxdydz.$$
+Si en la integral anterior escribimos 
+$\text{div}(\mathbb{F})(p)=\bigl[\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr]+\text{div}(\mathbb{F})(q)$, 
+donde $q=(x,y,z)$ es la variable de integración, obtenemos:
+\begin{eqnarray*} 
+\text{div}(\mathbb{F})(p)\,|V(t)|&=&\int_{V(t)}\bigl[\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr]dxdydz \\
+&+&\int_{V(t)}\text{div}(\mathbb{F})(q)dxdydz.
+\end{eqnarray*}
+</p>
+  <p> 
+  Ahora aplicamos el teorema de Gauss a la segunda integral para obtener:
+  \begin{eqnarray*}
+  \text{div}(\mathbb{F})(p)\,|V(t)|&=&\int_{V(t)}\bigl[\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr]    
+dxdydz+\int_{S(t)}\mathbb{F}\cdot d\mathbf{S}.
+  \end{eqnarray*}
+Pasamos la integral de superficie al lado izquierdo y dividimos entre $|V(t)|>0$ para llegar:
+$$\text{div}(\mathbb{F})(p)-\frac{1}{|V(t)|}\int_{S(t)}\mathbb{F}\cdot d\mathbf{S}
+=\frac{1}{|V(t)|}\int_{V(t)}\bigl[\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr]dxdydz.$$
+Tomando valor absoluto y usando $|\int_V f dxdydz|\leq \int_V |f| dxdydz$ obtenemos:
+
+\begin{eqnarray*} 
+\left|\text{div}(\mathbb{F})(p)-\frac{1}{|V(t)|}\iint_{S(t)}\mathbb{F}\cdot d\mathbf{S}\right|
+&=& \frac{1}{|V(t)|}\left|\int_{V(t)}\bigl[\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\bigr]dxdydz\right| \\
+&\leq & \frac{1}{|V(t)|}\int_{V(t)}\left|\text{div}(\mathbb{F})(p)-\text{div}(\mathbb{F})(q)\right|dxdydz.
+\end{eqnarray*}
+Pero por \eqref{Aux1:DivComoLimite}, si tomamos $0< t < \delta $ resulta:
+\begin{eqnarray*} 
+\left|\text{div}(\mathbb{F})(p)-\frac{1}{|V(t)|}\int_{S(t)}\mathbb{F}\cdot d\mathbf{S}\right|
+&\leq & \frac{1}{|V(t)|}\int_{V(t)}\frac{\varepsilon}{2}dxdydz\\
+&=& \frac{\varepsilon}{2|V(t)|}\,|V(t)|\\
+&=& \frac{\varepsilon}{2}<\varepsilon.
+\end{eqnarray*}
+</p>
+
+</div>
 </div>
 
 
