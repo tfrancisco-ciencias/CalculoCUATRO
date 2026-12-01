@@ -597,7 +597,8 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     muy similar.
   </p>
   <p>
-    Supongamos que \(S\) es una superficie suave a trozos, orientable, cerrada simple y sea 
+    Supongamos que \(S\) es una superficie suave a trozos, orientable, 
+    cerrada simple y sea 
     \(V\) la región que encierra . Supongamos que \(S_1,\dots, S_n\) son superficies suaves a trozos,
     orientables, cerradas y simples con \(S_i \subset V\), \(i=1,\dots, n\). Sean \(V_i\)
     las regiones encerradas por \(S_i\) y sea  
@@ -640,19 +641,23 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     \end{eqnarray*}
   </p>
 
+
+<button class="respButton hvr-grow"> Demostración </button>
+
+<div class="resp-box">
   <p>
     Definimos $\mathbb{F}(x,y,z)=\dfrac{1}{\|\mathbb{I}\|^3}\,\mathbb{I}$, para $(x,y,z)\in \mathbb{R}^3\setminus\{(0,0,0)\}$. 
-    Como $(0,0,0)\notin S$, el campo $\mathbf{F}$ es de clase $C^\infty$ en un abierto que contiene a $S$.
+    Como $(0,0,0)\notin S$, el campo $\mathbb{F}$ es de clase $C^\infty$ en un abierto que contiene a $S$.
   </p>
   <p>
-    Como siguiente paso vamos a ver que la divergencia de $\mathbf{F}$ es nula.
+    Como siguiente paso vamos a ver que la divergencia de $\mathbb{F}$ se anula.
   </p> 
   <p>
      Sea $r=\|\mathbb{I}\|=\sqrt{x^2+y^2+z^2}$. 
      Entonces $\dfrac{\partial r}{\partial x}=\dfrac{x}{r}$, y análogamente para $y$ y $z$. 
      Escribimos
 
-       $$\mathbf{F}=\left(\frac{x}{r^3},\frac{y}{r^3},\frac{z}{r^3}\right).$$
+       $$\mathbb{F}=\left(\frac{x}{r^3},\frac{y}{r^3},\frac{z}{r^3}\right).$$
 
       Entonces un cálculo directo nos da:
 
@@ -671,13 +676,87 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
           Sumando,
 
           \begin{eqnarray*}
-          \nabla\cdot\mathbf{F}&=&\frac{3}{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}\\
+          \nabla\cdot\mathbb{F}&=&\frac{3}{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}\\
           &=&\frac{3}{r^3}-\frac{3r^2}{r^5}\\
           &=&0,
           \end{eqnarray*}
           lo anterior válido para todo $(x,y,z)\in \mathbb{R}^3\setminus\{(0,0,0)\}$.
   </p>
+  <p>
+    Ahora sí, vamos a probar la fórmula del teorema. 
+  </p>
+  <h3>
+  Caso $(0,0,0)\notin V$
+  </h3>
+  <p>
+    Como $V$ es la región encerrada por $S$, su cerradura es 
+    $\overline{V}=V\cup S$. Si $(0,0,0)\notin V$ y además $(0,0,0)\notin S$, 
+    entonces $(0,0,0)\notin\overline{V}$. Por tanto, $\mathbb{F}$ es de clase 
+    $C^1$ en un abierto que contiene a $\overline{V}$. 
+    En este caso tenemos todas las hipótesis para aplicar el 
+    teorema de Gauss ($\mathbb{F}$ clase $C^1$ en un abierto que 
+    contiene a $V$, $S$ superficie cerrada, suave a trozos, orientable y simple):
 
+    $$\int_S \mathbb{F}\cdot dS=\int_V \nabla\cdot\mathbb{F}\,dV=0.$$
+
+  </p>
+
+  <h3>
+    Caso $(0,0,0)\in V$.
+  </h3>
+  <p>
+    En este caso $\mathbb{F}$ deja de ser clase $C^1$ en $V$ así que no 
+    podemos aplicar directamente el Teorema de Gauss, así que 
+    vamos a modificar un poco el dominio para poder aplicar la versión generalizada 
+    del Teorema de Gauss. 
+  </p>
+  <p>
+    Como $(0,0,0)\in V$, y $V$ es abierto, existe $\varepsilon>0$ 
+    tal que la bola cerrada 
+    $$B_\varepsilon=\{(x,y,z): x^2+y^2+z^2\le\varepsilon^2\}$$ 
+    está contenida en $V$. Sea $S_\varepsilon=\partial B_\varepsilon$ 
+    la esfera de radio $\varepsilon$, con normal apuntando hacia afuera.
+  </p>
+  <p>
+    Construimos una región auxiliar: sea 
+    $W=V\setminus B_\varepsilon$. 
+    El campo $\mathbf{F}$ es $C^1$ en un abierto que contiene a 
+    $\overline{W}$ (porque $(0,0,0)\notin\overline{W}$). 
+    Entonces podemos aplicar el teorema de Gauss generalizado para obtener:
+
+    \begin{eqnarray*} 
+    \int_S\mathbf{F}\cdot dS-\int_{S_\varepsilon}\mathbf{F}\cdot\,dS&=& 
+    \int_W\nabla\cdot\mathbf{F}\,dV=0,
+    \end{eqnarray*}
+
+    Por lo tanto
+
+    $$\int_S\mathbf{F}\cdot dS=\int_{S_\varepsilon}\mathbf{F}\cdot \,dS.$$
+  </p>
+  <p>
+    Ahora calculamos la integral de superficie sobre $S_\varepsilon$. 
+    Sobre $S_\varepsilon$ se tiene $\|\mathbb{I}\|=\varepsilon$ 
+    por lo que $\mathbb{F}(x,y,z)=\frac{1}{\varepsilon^3}(x,y,z)$. Además 
+    el vector normal exterior a $S_\varepsilon$ es 
+    $\mathbf{n}=\frac{1}{\varepsilon}(x,y,z)$. Entonces 
+    usando la fórmula 
+    \[
+    \int_{S_\varepsilon}\mathbf{F}\cdot dS=\int_{S_\varepsilon}\mathbf{F}\cdot \mathbf{n}\,|dS|
+    \]
+    obtenemos que 
+    \begin{eqnarray*}
+    \int_{S_\varepsilon}\mathbf{F}\cdot dS&=&\int_{S_\varepsilon}\frac{1}{\varepsilon^3}(x,y,z)\cdot\frac{1}{\varepsilon}(x,y,z)\,|dS|\\
+    &=&\int_{S_\varepsilon}\frac{\varepsilon^2}{\varepsilon^4}\,|dS|\\
+    &=&\frac{1}{\varepsilon^2}\int_{S_\varepsilon}1 |dS| \\
+    &=& \frac{1}{\varepsilon^2}\text{área}(S_\varepsilon) \\
+    &=& \frac{1}{\varepsilon^2}\cdot 4\pi\varepsilon^2=4\pi.
+    \end{eqnarray*}
+
+    (usamos que el área de $S_\varepsilon$ es $4\pi\varepsilon^2$).
+
+
+  </p>
+  </div>
 </div>
 
 
