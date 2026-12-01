@@ -640,7 +640,43 @@ $$\int_{\mathcal{S}}\mathbb{F}\cdot dS=0+0+0+C+A+B=A+B+C=\int_V\text{div}(\mathb
     \end{eqnarray*}
   </p>
 
+  <p>
+    Definimos $\mathbb{F}(x,y,z)=\dfrac{1}{\|\mathbb{I}\|^3}\,\mathbb{I}$, para $(x,y,z)\in \mathbb{R}^3\setminus\{(0,0,0)\}$. 
+    Como $(0,0,0)\notin S$, el campo $\mathbf{F}$ es de clase $C^\infty$ en un abierto que contiene a $S$.
+  </p>
+  <p>
+    Como siguiente paso vamos a ver que la divergencia de $\mathbf{F}$ es nula.
+  </p> 
+  <p>
+     Sea $r=\|\mathbb{I}\|=\sqrt{x^2+y^2+z^2}$. 
+     Entonces $\dfrac{\partial r}{\partial x}=\dfrac{x}{r}$, y análogamente para $y$ y $z$. 
+     Escribimos
 
+       $$\mathbf{F}=\left(\frac{x}{r^3},\frac{y}{r^3},\frac{z}{r^3}\right).$$
+
+      Entonces un cálculo directo nos da:
+
+      \begin{eqnarray*} 
+      \frac{\partial}{\partial x}\left(\frac{x}{r^3}\right)&=&\frac{1}{r^3}-\frac{3x}{r^4}\cdot\frac{x}{r}\\
+      &=&\frac{1}{r^3}-\frac{3x^2}{r^5}.
+      \end{eqnarray*}
+
+      De forma análoga,
+
+        \begin{eqnarray*}
+        \frac{\partial}{\partial y}\left(\frac{y}{r^3}\right)&=&\frac{1}{r^3}-\frac{3y^2}{r^5},\qquad
+        \frac{\partial}{\partial z}\left(\frac{z}{r^3}\right)&=&\frac{1}{r^3}-\frac{3z^2}{r^5}.
+        \end{eqnarray*}
+
+          Sumando,
+
+          \begin{eqnarray*}
+          \nabla\cdot\mathbf{F}&=&\frac{3}{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}\\
+          &=&\frac{3}{r^3}-\frac{3r^2}{r^5}\\
+          &=&0,
+          \end{eqnarray*}
+          lo anterior válido para todo $(x,y,z)\in \mathbb{R}^3\setminus\{(0,0,0)\}$.
+  </p>
 
 </div>
 
