@@ -1,0 +1,423 @@
+<!DOCTYPE html PUBLIC >
+
+<html lang="es">
+  <head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <!-- Following part is mathjax, for latex-->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+    <!-- This part is for jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+    <!-- This part is to load main.js -->
+    <script type="text/javascript" src="../main.js"></script>
+
+
+    <!-- Next part is for new coomands -->
+    <script>
+      window.MathJax = {
+        tex: {
+          macros: {
+            sen: "\\operatorname{sen}",
+            seg: ["\\overrightarrow{#1}", 1],
+            id: "\\operatorname{id}",
+            senh:"\\operatorname{senh}"
+          },
+          tags: "ams", /* this part is for numbered equations */
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        }
+      };
+    </script>
+
+    <!-- This part is for using single $ for latex input, instead of \(\) -->
+    <!--<script>
+        MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+        svg: {
+            fontCache: 'global'
+        }
+    };
+    </script>-->
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" , href="../styles.css" />
+
+    <!-- This part restart counter of cards to start at n+1 -->
+    <style>
+        body.number-title{
+          counter-reset: sectionCounter 8 cardCounter ;
+        }
+        h1.number-title{
+          counter-reset: sectionCounter 8 cardCounter ;
+        }
+        
+      </style>
+
+    <!-- This part is for images-->
+
+
+  
+    <!-- Top Menu  -->
+
+
+        <header class="main-header">
+          <h1> Cálculo CUATRO </h1>
+         <nav class="top-nav">
+           <ul>
+              <li> <a href="../Home.html"> Inicio  </a> </li>
+              <li> <a href="../InfoPrimerDia.html"> Información general </a> </li>
+              <li> <a href="../Secciones.html"> Secciones  </a> </li>
+              
+            </ul>
+          </nav>
+          <label class="switch">
+            <input type="checkbox" onclick="myFunction()">
+            <span class="slider"></span>
+          </label>
+        </header>
+
+      <!-- This part is for title in tab-->
+      <title id="Sec"> § 9 </title>
+    </head>
+
+  <!-- Contenido empieza abajo -->
+
+
+  <body>
+    <h1 class="number-title flexbox"> Guia de sobrevivencia para formas diferenciales  </h1>     
+
+<button  onclick="nextS()" class="fixed-btn-r flexbox button2">siguiente §  </button>
+<button  onclick="prevS()" class="fixed-btn-l flexbox button2"> § previa </button>
+
+
+<div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+        Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto. 
+        Una 1-forma en $U$ es una expresión de la forma
+        $$\omega = \sum_{i=1}^n f_i dx_i,$$
+        donde cada $f_i:U\to \mathbb{R}$ es una función
+        y las $dx_1,\dots, dx_n$ no las definimos por el momento, 
+        sólo diremos que son un tipo de vectores, en un espacio vectorial 
+        abstracto. Es más, el conjunto $\{dx_1,\dots, dx_n\}$ es una base para este espacio vectorial. 
+    </p>
+    <ul>
+      <li>
+        Si cada $f_i$ es continua en $U$ decimos que $\omega$ es una 1-forma continua en $U$.
+      </li>
+      <li>
+        Si cada $f_i$ es diferenciable en $U$ decimos que $\omega$ es una 1-forma diferenciable en $U$.
+      </li>
+      <li>
+        Si cada $f_i$ es de clase $C^k$ decimos que $\omega$ es una 1-forma de clase $C^k$ en $U$ y así 
+        en general.
+      </li>
+    </ul>
+    <p>
+      Ahora, las 1-formas son un tipo de funciones, así que las podemos 
+      evaluar en un punto $p\in U$ y al evaluarlas obtenemos una expresión 
+      como 
+      \[
+      \omega(p) = \sum_{i=1}^n f_i(p) dx_i.
+      \]
+      En este punto, como cada $f_i(p)$ es un escalar podemos 
+      pensar a $\omega(p)$ coomo una combinación lineal de los vectores $dx_i$.
+    </p>
+    <p>
+      Por ejemplo:
+      \[
+      \omega(x_1, x_2) = (3x_1+2x_2)dx_1 + 5 dx_2
+      \] 
+      es una 1-forma diferenciable en $\mathbb{R}^2$. Si evaluamos en el punto $(1,2)$ obtenemos
+      \[
+      \omega(1,2) = (3\cdot 1 + 2\cdot 2)dx_1 + 5 dx_2 = 7 dx_1 + 5 dx_2,
+      \]
+      una combinación lineal de los vectores $dx_1$ y $dx_2$.
+    </p>
+    <p>
+      Otro ejemplo:
+      \[
+      \omega(x_1, x_2, x_3) = \left(\frac{x_2}{x_1^2+x_2^2+x_3^2}\right)dx_1 + \left(\frac{-x_1}{x_1^2+x_2^2+x_3^2}\right) dx_2 + \left(\frac{x_3}{x_1^2+x_2^2+x_3^2}\right)dx_3
+      \]
+      es una 1-forma diferenciable en $\mathbb{R}^3\setminus \{(0,0,0)\}$. Evaluando en el punto $(1,2,3)$ obtenemos
+      \[
+      \omega(1,2,3) = \frac{2}{14}dx_1 + \frac{-1}{14} dx_2 + \frac{3}{14}dx_3 = \frac{1}{7}dx_1 - \frac{1}{14} dx_2 + \frac{3}{14}dx_3
+      \]
+      una combinación lineal de los vectores $dx_1$, $dx_2$ y $dx_3$.
+    </p>
+    <p>
+      Nota: si estamos en $\mathbb{R}^2$ en vez de $dx_1, dx_2$ podemos usar $dx, dy$ o si 
+      estamos en $\mathbb{R}^3$ podemos usar $dx, dy, dz$. 
+    </p>
+</div>
+
+
+<div class="nota-box">
+  <h2 class="number-title"> Nota </h2>
+  <p>
+    El espacio vectorial generado por los vectores $dx_i$ 
+    se llama el espacio de 1-formas constantes en $\mathbb{R}^n$ y sus elementos son 
+    expresiones de la forma 
+    \[
+      \sum_{i=1}^n a_i dx_i, \quad a_i\in\mathbb{R}.
+    \]
+  </p>
+  <p>
+    Como $\{dx_i\}_{i=1}^n$ es una base para este espacio, 
+    el espacio de 1-formas constantes en $\mathbb{R}^n$ es de dimensión $n$.
+  </p>
+</div>
+
+<div class="definicion-box">
+  <h2 class="number-title"> Definición </h2>
+  <p>
+    Sea $U\subseteq \mathbb{R}^n$  un subconjunto abierto y
+    $\omega = \sum_{i=1}^n f_i dx_i$
+    una 1-forma continua en $U$. 
+  </p> 
+  <p>
+    Dada $\gamma \subseteq U$ una curva suave (ó suave a trozos) definimos
+    la integral de $\omega$ a lo largo de $\gamma$ como
+    \[
+    \int_\gamma \omega = \int_\gamma \mathbb{F} d\gamma,  
+    \]
+    donde $\mathbb{F}$ es el campo en $U$ dado por $\mathbb{F}=(f_1,\dots, f_n)$. En 
+    concreto, si $\gamma:[a,b]\to U$ es una curva suave con parametrización 
+    $\gamma(t)=(x_1(t),\dots, x_n(t))$ entonces:
+    \[
+    \int_\gamma \omega = \int_a^b \sum_{i=1}^n f_i(\gamma(t)) x_i'(t) dt.
+    \]
+  </p>
+
+</div>
+
+<div class="definicion-box">
+  <h2 class="number-title"> Definición </h2> 
+  <p>
+    Dada $f:U\to \mathbb{R}$ una función diferenciable en $U$, 
+    definimos la derivada exterior de $f$ como la 1-forma dada por 
+    \[
+    df = \sum_{i=1}^n \frac{\partial f}{\partial x_i} dx_i.
+    \]
+  </p>
+  <p>
+    Por ejemplo si $f(x,y)=\frac{x}{x^2+y^2}$ entonces 
+    \[
+      df=\frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy = \frac{y^2-x^2}{(x^2+y^2)^2} dx - \frac{2xy}{(x^2+y^2)^2} dy.
+    \]  
+    una 1-forma diferenciable en $\mathbb{R}^2\setminus \{(0,0)\}$.
+  </p>
+  <p>
+    Notas.
+  </p>
+  <ol>
+    <li>
+      Si $f$ es de clase $C^k$ entonces $df$ es de clase $C^{k-1}$, es decir la 
+    derivada exterior baja un grado la diferenciabilidad de la función ($df$ es "menos suave"
+    que $f$).
+    </li> 
+    <li>
+      Las funciones $f$ y $df$ viven en espacios totalmente distintos. Una es una función 
+      escalar, ya conocida de los cursos de cálculo, pero $df$ es algo completamente nuevo:
+      una 1-forma.
+    </li>
+  </ol>
+
+  </div>
+
+
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Tal vez lo más importante de las 1-formas es que tienen una 
+      estructura algebráica muy rica. 
+    </p>
+    <p>
+      Para empezar tenemos que $\{dx_1,\dots, dx_n\}$ es una base para 
+      un espacio vectorial de dimensión $n$.
+    </p>
+    <p>
+      Además de la estructura de espacio vectorial los vectores $dx_i$ poseen 
+      un producto, llamado producto exterior y que vamos a denotar por 
+      $\wedge$. Este producto no lo vamos a definir 
+      en éste momento pero vamos a dar sus propiedades más importantes:
+      <ol>
+        <li>
+          El producto exterior es bilineal:
+          \begin{eqnarray*}
+          dx_i\wedge (adx_j+bdx_k) &=& a dx_i\wedge dx_j + b dx_i\wedge dx_k,\\
+          (adx_i+bdx_j)\wedge dx_k &=& a dx_i\wedge dx_k + b dx_j\wedge dx_k,
+          \end{eqnarray*}
+          donde $a,b\in\mathbb{R}$.
+        </li>
+        <li>
+          El producto exterior es compatible con la multiplicación escalar:
+          \[
+          (adx_i)\wedge dx_j=dx_i\wedge (adx_j)=a(dx_i\wedge dx_j),
+          \]
+          donde $a\in\mathbb{R}$.
+        </li>
+        <li>
+          El producto exterior es antisimétrico:
+          \[
+          dx_i\wedge dx_j = - dx_j\wedge dx_i.
+          \]
+        </li>
+        <li>
+          Para todo $i$ se cumple que
+          \[
+          dx_i\wedge dx_i = 0.
+          \]
+        </li>
+        <li>
+          El producto exterior es asociativo:
+          \[
+          dx_i\wedge (dx_j\wedge dx_k) = (dx_i\wedge dx_j)\wedge dx_k.
+          \]
+        </li>
+       
+      </ol> 
+    </p>
+    <p>
+      Es importante decir que NO hemos dicho qué es $dx_i\wedge dx_j$, sólo vimos sus propiedades y por
+      el momento no es necesario, sólo se necesita saber que $dx_i\wedge dx_j$ es un nuevo tipo de vector.
+    </p>
+  </div>
+
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      Nota que no definimos el producto exterior para cualesquiera 1-formas, sino 
+      sólo lo definimos para los vectores $dx_i$. Pero, con las propiedades anteriores
+      podemos extender el producto exterior a cualesquiera 1-formas. Por ejemplo, si $f_i,g_i$ 
+      son funciones en un sunconjunto de $\mathbb{R}^2$, entonces:
+      \begin{eqnarray*} 
+      (f_1dx+g_1dy)\wedge (f_2dx+g_2dy) &=& f_1f_2 dx\wedge dx + f_1g_2 dx\wedge dy + g_1f_2 dy\wedge dx + g_1g_2 dy\wedge dy\\
+      &=& f_1g_2 dx\wedge dy + g_1f_2 dy\wedge dx\\
+      &=& f_1g_2 dx\wedge dy - g_1f_2 dx\wedge dy\\
+      &=& (f_1g_2 - g_1f_2) dx\wedge dy
+      \end{eqnarray*}
+    </p>
+  </div>
+
+
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      Un uso muy importante del producto exterior es que ayuda a generar las 2-formas. Para 
+      generar las 2-formas necesitamos el siguiente resultado.
+    </p>
+    <h3> Teorema </h3>
+    <p>
+      Dada la base de 1-formas constantes, $\{dx_i\}_{i=1}^n$ en 
+      $\mathbb{R}^n$, el conjunto $\{dx_i\wedge dx_j\}_{1\leq i < j \leq n}$ 
+      es una base para un espacio vectorial de dimensión $\frac{n(n-1)}{2}$, 
+      llamado el espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Observa que las relaciones 
+      \begin{eqnarray*}
+      dx_i\wedge dx_j &=& - dx_j\wedge dx_i,\\
+      dx_i\wedge dx_i &=& 0,
+      \end{eqnarray*}
+      hacen que sólo necesitemos considerar los productos $dx_i\wedge dx_j$ con $i < j $ 
+      para generar el espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Una 2-forma constante tiene la forma:
+      \begin{eqnarray*} 
+    \sum_{1\leq i < j \leq n} a_{ij} dx_i\wedge dx_j, \quad a_{ij}\in\mathbb{R}.
+      \end{eqnarray*}
+    </p>
+  </div>
+
+
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto. Una 2-forma en $U$ es una expresión de la forma
+      \[
+      \omega = \sum_{1\leq i < j \leq n} f_{ij} dx_i\wedge dx_j,
+      \]
+      donde cada $f_{ij}:U\to \mathbb{R}$ es una función y los $dx_i\wedge dx_j$ son 
+      vectores que forman una base del espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Al igual que con las 1-formas, deccimos que:
+      <ul>
+      <li>
+        Si cada $f_{ij}$ es continua en $U$ decimos que $\omega$ es una 2-forma continua en $U$.
+      </li>
+      <li>
+        Si cada $f_{ij}$ es diferenciable en $U$ decimos que $\omega$ es una 2-forma diferenciable en $U$.
+      </li>
+      <li>
+        Si cada $f_{ij}$ es de clase $C^k$ decimos que $\omega$ es una 2-forma de clase $C^k$ en $U$ y así 
+        en general.
+      </li>
+    </ul>
+    </p>
+    </div>
+
+    <!-- Escribir la definicin de intgegral de una 2-forma en R^n, siguiendo el mismo patron que la integral de 1-formas en R^n-->
+
+    <div class="definicion-box">
+      <h2 class="number-title"> Definición </h2>
+      <p>
+        Dada una 1-forma diferenciable en un abierto $U\subseteq \mathbb{R}^n$,  
+        $\omega = \sum_{i=1}^n f_i dx_i$, definimos su derivada exterior como la 2-forma dada por
+        
+        \[
+        d\omega= \sum_{i=1}^n df_i \wedge dx_i
+        \]
+        donde $df_i$ es la derivada exterior de $f_i$:. Usando que 
+        \[
+        df_i = \sum_{j=1}^n \frac{\partial f_i}{\partial x_j} dx_j
+        \]
+        y las propiedades del producto exterior obtenemos que:
+        \begin{eqnarray*}
+        d\omega &=& \sum_{j=1}^n df_j \wedge dx_j\\
+        &=& \sum_{j=1}^n \left(\sum_{i=1}^n \frac{\partial f_j}{\partial x_i} dx_i\right) \wedge dx_j\\
+       &=& \sum_{j=1}^n \sum_{i=1}^n \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i \neq j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &+& \sum_{1\leq j < i \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &-& \sum_{1\leq j < i \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_j \wedge dx_i  \\
+       &\overset{k=j< l=i}{=}& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &-& \sum_{1\leq k < l \leq n} \left( \frac{\partial f_k}{\partial x_l} \right) dx_k \wedge dx_l  \\
+        \end{eqnarray*}
+        y notando que la segunda suma tiene la misma forma que la primera, obtenemos finalmente que:
+
+        \[
+        d\omega = \sum_{1\leq i < j \leq n} \left(\frac{\partial f_j}{\partial x_i} - \frac{\partial f_i}{\partial x_j}\right) dx_i\wedge dx_j.
+        \]
+      </p>
+      </div>
+
+      <!-- Escribir una nota como la anterior donde se define una base para las 2-formas constantes 
+       en R^n, pero ahora para las 3-formas constantes en R^n-->
+
+
+       <!-- Escribir la definición de 3-formas siguiendo el mismo patron de las definiciones anteriores 
+        de 1-formas y 2-formas -->
+
+
+        <!-- Escribir una nota donde:
+         (i) se enuncia el teorema de Green, en forma clásica, y ver cómo se puede reescribir 
+         usando formas diferenciales como \int \omega =\int d\omega, un punto crucial es que 
+         se vea cómo aparece \partial_xQ-\partial_yP, usando la derivada exterior 
+         y las formas diferenciales
+         (ii) lo mismo que (i) para Stokes 
+         (iii) lo mismo que (i) para Gauss
+
+         Nota: sólo se trata de explicar los teoremas usando formas diferenciales, no 
+         se trata de dar una demostración de los teoremas.
+         -->
+
+
+</body>

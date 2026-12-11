@@ -56,6 +56,10 @@
         }
         
       </style>
+
+    <!-- This part is for images-->
+
+
   
     <!-- Top Menu  -->
 
@@ -82,1807 +86,641 @@
 
   <!-- Contenido empieza abajo -->
 
+
   <body>
-    <h1 class="number-title flexbox"> \(1-\textrm{Formas}\)  </h1>     
+    <h1 class="number-title flexbox"> Guia de sobrevivencia para formas diferenciales  </h1>     
 
 <button  onclick="nextS()" class="fixed-btn-r flexbox button2">siguiente §  </button>
 <button  onclick="prevS()" class="fixed-btn-l flexbox button2"> § previa </button>
 
 
-
-      <div class="nota-box">
-        <h2 class="number-title"> Introducción </h2>
-        <p>En esta sección se presentan ejercicios cuyo
-          objetivo es introducir \(1\)-formas y (tal vez más
-          importante) la integral de \(1\)-formas.
-        </p>
-        <p> Al final de la sección concluiremos que
-          las \(1\)-formas son bastante sencillas
-          (van a resultar ser simplemente funciones lineales) pero lo
-          importante es cómo las \(1\)-formas nos ayudan a
-          definir una integral 1-dimensional (integral de línea).
-        </p>
-        <p> De manera muy general, una integral 1-dimensional
-          es una función que asigna números a objetos 1-dimensionales.
-          Esta función no es cualquier función, sino que se le
-          pide que cumpla ciertas condiciones de aditividad, orientabilidad
-          y continuidad.
-          Se empiezan con los objetos uno dimensionales más sencillos
-          (los segmentos de recta) y con \(1\)-formas constantes (también las más sencillas).
-        </p>
-
-        <div class="video flexbox">
-          <a href="https://youtu.be/D-8CXiCrlY8" target="_blank"> Video </a>
-        </div>
-      </div>
-
-      <div class="definicion-box">
-        <h2 class="number-title"> Definición </h2>
-
-        <p>
-          Los objetos uno dimensionales más sencillos son los
-          segmentos de rectas, así que es bueno tener una definición y
-          notación para ellos.
-        </p>
-        <p>
-          Un segmento de recta dirigido en \(\mathbb{R}^n\) es un segmento donde
-          se especifíca el punto inicial y el punto final.
-        </p>
-
-        <p>
-          Si \(P\) es el punto inicial y \(Q\) es el punto final, el segmento
-          de \(P\) a \(Q\), denotado por \(\overrightarrow{PQ}\) es
-        </p>
-        \[
-        \overrightarrow{PQ}=\{(1-t)P+tQ: t\in [0,1]\}
-        \]
-
-        <p>
-          Una función \(\gamma: I \to \mathbb{R}^n\),
-          donde \(I\) es un intervalo de \(\mathbb{R}\), se llama una parametrización
-          de \(\overrightarrow{PQ}\) si
-          \[
-          \overrightarrow{PQ}=\{ \gamma(t) : t\in I \}.
-          \]
-          Un mismo segmento puede tener varias parametrizaciones.
-          Por ejemplo, \(\gamma(t)=(1-t)P+tQ\) es una parametrización
-          de \(\overrightarrow{PQ}\), pero también los es
-          \(\eta(t)=(1-t^2)P+t^2Q\).
-        </p>
-
-
-      </div>
-
-
-
-
-      <!--<div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Define \(l=\|P-Q\|\). Encuentra \(\gamma\), una parametrización
-        de \(\overrightarrow{PQ}\), con dominio \([0,l]\).
-      </div>--> 
-
-      <!--<div class="nota-box">
-        <h2 class="number-title"> Nota </h2>
-        <p> Cuando uno busca qué es una \(1\)-forma
-          (por ejemplo
-          <a href="https://es.wikipedia.org/wiki/1-forma" target="_blank"> en wikipedia</a>)
-          se encuentra uno con definiciones avanzadas o expresiones de la forma
-          \[
-          A_1 dx_1+A_2dx_2+\cdots + A_n dx_n.
-          \]
-          Por ejemplo, una \(1\)-forma en
-          \(\mathbb{R}^3\) es una expresión de la forma
-          \[
-          Adx+Bdy+Cdz
-          \]
-        </p>
-        <p> Para explicarlas vamos a enfocarnos no en lo que son si no
-          en lo que hacen.
-        </p>
-      </div>-->
-
-
-      <div class="definicion-box">
-        <h2 class="number-title" id="Def:1forma"> Definición (informal) </h2>
-        Sin definir qué es, vamos a denotar por \(\omega\)
-        a una \(1\)-forma. La idea es que \(\omega\)
-        va a hacer algo a los segmentos dirigidos,
-        el resultado de este algo es un número real.
-        Por \(\omega[\seg{PQ}]\) vamos a denotar
-        dicho resultado. No
-        va a ser una asignación arbitraria si no que
-        debe de seguir las siguientes reglas:
-
-        <ol>
-          <li> \( \omega[\overrightarrow{PP}]=0\); </li>
-          <li> (aditividad) si \(P,Q,R\) son tres puntos en \(\mathbb{R}^n\) entonces
-            \[
-            \omega[\seg{PQ}]+\omega[\seg{QR}]=\omega[\seg{PR} ]
-            \]
-          </li>
-          <li> (respeta orientaciones) \(\omega[\overrightarrow{QP}]=
-            -\omega[\overrightarrow{PQ}]\).</li>
-          <li> (invariante bajo traslaciones)
-            Si \(S\) es un vector fijo y denotamos \(P_S=P+S\),
-            \(Q_S=Q+S\) entonces
-            \[
-            \omega[\seg{PQ}]=\omega[\seg{P_SQ_S}]
-            \]
-        </ol>
-        <p> Si \(\omega\) satisface estas condiciones
-          se llama \(1\)-forma constante. Intuición: si uno se imagina que \(\omega\)
-          "recorre" el segmento \(\seg{PQ}\), estas reglas no son
-          tan misteriosas.
-        </p>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>Supongamos que \(\omega\) es una \(1\)-forma constante
-          que satisface:
-        </p>
-        \[
-        \omega[\seg{OR}]=-1, \, \omega[\seg{PQ}]=3,
-        \]
-        <p>
-          donde \(O\) denota a el origen, \(R=(2,0),
-          P=(4,2)\) y \( Q=(4,6)\).
-        </p>
-        </ol>
-        <li> Encuentra el valor de \(\omega[\seg{OS}]\),
-          donde \(S=(2,4)\).
-        </li>
-        <li> Para todo \(n\in \mathbb{Z}\) encuentra el
-          valor de \(\omega[\seg{OP_n}]\), donde \(P_n=(n,0)\).
-        </li>
-        </ol>
-
-
-        <p>
-
-        </p>
-
-        <button class="respButton"> Respuesta </button>
-        <div class="resp-box">
-          <p>
-            <ul>
-              <li> Para el primer inciso, si empezamos usando la aditividad
-                de \(\omega \) obtenemos:
-          </p>
-          \[
-          \omega[\seg{OS}]=\omega[\seg{OR}]+\omega[\seg{RS}]=-1+\omega[\seg{RS}]
-          \]
-          <p>
-            Ahora trasladamos \(\seg{RS}\) hacia \(\seg{PQ}\) de la siguiente forma:
-          </p>
-          \[
-          R+(2,2)=P, \, S+(2,2)=Q
-          \]
-          <p>
-            De la invarianza de \(\omega\) bajo
-            traslaciones llegamos \(\omega[\seg{RS}]=\omega[\seg{PQ}]=3\) y concluimos
-          </p>
-          \[
-          \omega[\seg{OS}]=-1+3=2.
-          \]
-
-          <p>
-            </li>
-
-            <li> Para el segundo inciso notamos que, para
-              \(n \) natural, la aditividad de \(\omega\) nos da:
-          </p>
-          \[
-          \omega[\seg{OP_n}]=n\omega[\seg{OP_1}],
-          \quad \omega[\seg{OP_{-n}}]=n\omega[\seg{OP_{-1}}]
-          \]
-          <p>
-            Además, ya que \(\omega\) es invariante bajo traslaciones,
-            sumando \((1,0)\) llegamos a \( \omega[\seg{OP_{-1}}]=\omega[P_1O] \).
-
-            De lo anterior concluimos que, para todo \(n\in \mathbb{Z}\),
-            \[
-            \omega[\seg{OP_n}]=n\omega[\seg{OP_1}]
-            \]
-
-            Así, sólo resta encontrar el valor de \(\omega[\seg{OP_1}]\). Pero
-            \[
-            \omega[\seg{OP_1}]+\omega[\seg{P_1P_2}]=\omega[\seg{OR}]=-1
-            \]
-            y \(\omega[\seg{OP_1}]=\omega[\seg{P_1P_2}]\), por lo que
-            \[
-            2\omega[\seg{OP_1}]=-1 \Rightarrow \omega[\seg{OP_1}]=\frac{-1}{2}
-            \]
-          </p>
-          <p>
-            Concluimos que, para todo \(n\in \mathbb{Z}\)
-            \[
-            \omega[\seg{OP_n}]=-\frac{n}{2}
-            \]
-          </p>
-          </li>
-        </div>
-      </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title" id="Ejer:trabajo"> Ejercicio </h2>
-        Este ejercicio da un ejemplo usando el trabajo.
-
-        Supongamos que tenemos una campo vectorial constante
-        \(\mathbb{F}(x,y,z)=(A,B,C)\), que representa una fuerza en \(\mathbb{R}^3\).
-
-        Mover una partícula desde \((x_0,y_0,z_0)\) a \((x_1,y_0,z_0)\), dentro
-        de este campo, representa un trabajo dado por \(A(x_1-x_0)\). De manera
-        similar \(B(y_1-y_0)\) representa el trabajo de moverla
-        desde \( (x_0,y_0,z_0)\) a \( (x_0,y_1,z_0)\) y \( C(z_1-z_0)\)
-        desde \((x_0,y_0,z_0)\) a \((x_0,y_0,z_1)\). En general, moverla
-        desde \( (x_0,y_0,z_0)\) a \((x_1,y_1,z_1)\) representa un
-        trabajo dado por
-        \[
-        A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)
-        \]
-
-        Define
-        \[
-        \omega[\seg{PQ}]=A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)
-        \]
-        donde \(P=(x_0,y_0,z_0)\) y \(Q=(x_1,y_2,z_1)\).
-
-        Prueba que \(\omega\) satisface todas las
-        condiciones de la <a href="#Def:1forma"> Definición 10.4 </a>.
-
-      </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Considera la función dada por
-        \[
-        \omega[\seg{PQ}]=x_1^2-x_0^2
-        \]
-        donde \(P=(x_0,y_0,z_0)\) y \(Q=(x_1,y_1,z_1)\).
-
-        <ol>
-          <li> Prueba que \(\omega \) cumple todas, excepto una, de
-            las reglas de <a href="#Def:1forma"> Definición 10.4 </a>.
-          </li>
-          <li>
-            Si en la definición de \(\omega\) tomamos ahora
-            \(x_1^n-x_0^n\) (donde \(n\) es un natural arbitrario)
-            en lugar de \(x_1^2-x_0^2\):
-            <p>¿Sigue siendo válido el inciso anterior?</p>
-            <!--<p>¿Si
-              ahora intercambiamos por \(f(x_1)-f(x_0)\),
-              donde \(f\) es una función de \(\mathbb{R}\)
-              a \(\mathbb{R}\) arbitaria? </p>
-            <p> ¿Qué tal \(f(y_1)-f(y_2)\) ?</p>-->
-          </li>
-        </ol>
-      </div>
-
-
-
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title" id="Ejer:linealToforma"> Ejercicio </h2>
-        Una función \(f:\mathbb{R}^n \to \mathbb{R}\)
-        se llama aditiva si satisface que,
-        para cualesquiera dos puntos \(R\) y \(S\)
-        se cumple \(f(R+S)=f(R)+f(S)\).
-
-        Define la acción de \(\omega\) por
-        \[
-        \omega[\seg{PQ}]:=f(Q)-f(P).
-        \]
-        donde \(f\) es aditiva.
-
-        Prueba que esta función satisface todas las
-        condiciones de la <a href="#Def:1forma"> Definición 10.4 </a>.
-        <p>
-          Este ejercicio es importante pues veremos en el siguiente
-          ejercicio que toda acción de una \(1\)-forma constante se puede obtener
-          de esta manera.
-        </p>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title" id="Ejer:FormaToLineal"> Ejercicio </h2>
-        Sea \(\omega\) una \(1\)-forma constante en \(\mathbb{R}^n\).
-        <ol>
-          <li> Por \(O\) denotamos al origen (el vector cero en
-            \(\mathbb{R}^n\)). Prueba
-            \[
-            \omega[\seg{OP}]+\omega[\seg{OQ}]=\omega[\seg{O(P+Q)}]
-            \]
-          <li> Define \(f:\mathbb{R}^n \to \mathbb{R}\) por
-            \(f(P)=\omega[\seg{OP}]\). Prueba que
-            \(f\) es una función aditiva y que
-            \[
-            \omega[\seg{PQ}]=f(Q)-f(P)
-            \] </li>
-        </ol>
-      </div>
-
-
-      <div class="nota-box">
-        <h2 class="number-title" id="Nota:FormaAndLineal"> Nota </h2>
-        Los dos ejercicios anteriores muestran que
-        hay una relación estrecha entre funciones aditivas
-        (más adelante se verá que se pueden suponer lineales)
-        y \(1\)-formas, es decir, entre la \(\omega \) y la \(f\).
-      </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title" id="Ejer:AditivaMasContinua"> Ejercicio </h2>
-        <p>
-          Este ejercicio es útil pues da una condición para
-          que una función aditiva sea lineal.
-        </p>
-        <p>
-          Sea \(f: \mathbb{R}^n \to \mathbb{R}\) una función
-          aditiva (ver <a href="#Ejer:linealToforma"> Ejercicio 10.8 </a>).
-              Prueba:
-              <ol>
-                <li> \(f(0)=0\),</li>
-                <li> \(f(-P)=-f(P)\), </li>
-                <li> para todo \(r\in \mathbb{Q}\)
-                  y \(P\in \mathbb{R}^n\), \(f(rP)=rf(P)\).
-                  <p> Sugerencia: empieza con \(r\) un natural, luego un entero
-                    y finalmente de la forma \(n/m\).</p>
-                </li>
-                <li> Si además suponemos que \(f\) es continua
-                  prueba que \(f\) es una función lineal sobre
-                  \(\mathbb{R}\). </li>
-              </ol>
-        </p>
-      </div>
-
-      <!--
-     <div class="ejercicio-box">
-       <h2 class="number-title" id="Def:1F-canonicas"> Definición </h2>
-       <p>Haciendo referencia al <a href="#Ejer:trabajo"> Ejercicio 1.6  </a>,
-       si tomamos
-       \(B=0\) y \(C=0\) obtenemos una 1-forma, que denotamos
-       \(dx\) y cuya acción está dada por
-       </p>
-       \[
-       dx(\seg{PQ})=x_1-x_0
-       \]
-       <p>con \(P=(x_0,y_0,z_0)\) y \(Q=(x_1,y_1,z_1)\). De manera
-       similar
-       </p>
-       \[
-       dy(\seg{PQ})=y_1-y_0 ,\quad dz(\seg{PQ})=z_1-z_0.
-       \]
-       <p>De manera similar, si estamo en \(\mathbb{R}^n\),
-       por \(dx_j\), \(j=1,\dots, n\), denotamos a  la \(1\)-forma
-       tal que
-       </p>
-       \[
-       dx_j(\seg{PQ})=p_j-q_j
-       \]
-       <p>si \(P=(p_1,\dots, p_n)\), \(Q=(q_1,\dots, q_n)\).</p>
-       <p> Nota: con relación al <a href="#Ejer:FormaToLineal">Ejercicio 1.9</a> y
-         <a href="#Nota:FormaAndLineal">Nota 1.10</a>,
-        es útil ver que la función lineal correspondiente
-        la acción de \(dx_j\) es simplemente la proyección
-        sobre la \(j\)-ésima coordenada. </p>
-     
--->
-
-
-
-      <div class="ejercicio-box">
-
-        <h2 class="number-title" id="Ejer:1fConstanteContinua"> Ejercicio </h2>
-        <p>Una \(1\)-forma constante \(\omega\), se llama
-          continua si
-
-        \[
-        \lim_{P\to Q}\omega[\seg{PQ}]=0
-        \]
-        </p>
-        <p>
-          Prueba que si \(\omega\) es continua entonces
-
-          \[
-          \lim_{P\to R}\omega[\seg{PQ}]=\omega[\seg{RQ}], \quad
-          \lim_{Q\to R}\omega[\seg{PQ}]=\omega[\seg{PR}]
-          \]
-        </p>
-      </div>
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>
-          Sea \(\omega\) una \(1\)-forma constante y
-          continua. Prueba que existe una función lineal
-          \(f:\mathbb{R}^n \to \mathbb{R}\) tal que
-          \[
-          \omega[\seg{PQ}]=f(Q)-f(P)
-          \]
-
-          Sugerencia: usa los ejercicios
-          <a href="#Ejer:FormaToLineal">10.9</a> y
-          <a href="#Ejer:AditivaMasContinua">10.11</a>
-        </p>
-
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>Sea \(\omega\) una \(1\)-forma constante y
-          continua en \(\mathbb{R}^3\). Entonces existen
-          constantes \(A,B,C\in \mathbb{R}\) tal que
-          para todo segmento \(\seg{PQ}\) en \(\mathbb{R}^3\):
-          \[
-          \omega[\seg{PQ}]=A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)
-          \]
-          <p>
-            De manera más general, si \(\omega\) es una
-            \(1\)-forma constante y continua en \(\mathbb{R}^n\),
-            entonces existen constantes \(A_1,\dots, A_n \in \mathbb{R}\)
-            tales que
-            \[
-            \omega[\seg{PQ}]=\sum_{j=1}^n A_j(q_j-p_j)
-            \]
-            donde \(P=(p_1,\dots, p_n), Q=(q_1,\dots, q_n)\).
-          </p>
-
-          <button class="respButton"> Respuesta </button>
-          <div class="resp-box">
-            <p>
-              Por el ejercicio 1.14, existe una función lineal
-              \(f: \mathbb{R}^3 \to \mathbb{R}\) tal que
-              \[
-              \omega[\seg{PQ}]=f(Q)-f(P)
-              \]
-              Tomamos
-              \[
-              A=f(1,0,0), B=f(0,1,0), C=f(0,1,0)
-              \]
-              Al ser \(f\) lineal tenemos que, para cualquier
-              punto \((x,y,z)\)
-              \begin{eqnarray}
-              f(x,y,z)&=&xf(1,0,0)+yf(0,1,0)+zf(0,0,1)\\
-              &=&Ax+By+Cz
-              \end{eqnarray}
-              Por lo tanto
-              \begin{eqnarray}
-              f(Q)-f(P)&=&Aq_1+Bq_2+Cq_3-(Ap_1+Bp_2+Cp_3) \\
-              &=&A(q_1-p_1)+B(p_2-q_2)+C(q_3-p_3)
-              \end{eqnarray}
-              y concluimos
-              \[
-              \omega(\seg{PQ})=A(q_1-p_1)+B(q_2-p_2)+C(p_3-q_3)
-              \]
-
-            </p>
-          </div>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>
-          Dado \(V\), un espacio vectorial sobre \(\mathbb{R}\), denotamos
-        </p>
-        \[
-        V^*=\{\varphi: V \to \mathbb{R}: \textrm{\(\varphi\) es lineal }\}
-        \]
-
-        <p>este conjunto es importante dentro de la teoría y se llama
-          el dual de \(V\).
-        </p>
-        <ol>
-          <li> Demuestra que \(V^*\) es un espacio vectorial. </li>
-          <li> Demuestra que \((\mathbb{R}^n)^*\) tiene dimensión \(n\).
-            Sugerencia: considera las proyecciones de \(\mathbb{R}^n\) a
-            \(\mathbb{R}\).</li>
-        </ol>
-
-        <button class="respButton"> Respuesta </button>
-        <div class="resp-box">
-          <p>
-            <p>Sólo probaremos el segundo inciso.</p>
-            <p> Por \(\pi_j\) vamos a denotar la proyección
-              sobre la coordenada \(j\), es decir
-              \[
-              \pi_j(p_1,\dots p_n)=p_j.
-              \]
-              Sabemos que las \(\pi_j\) son funciones lineales,
-              por lo tanto \(\beta:=\{\pi_1,\dots, \pi_n\} \subset (\mathbb{R}^n)^*\).
-              Afirmamos que \(\beta\) es una base para \((\mathbb{R}^n)^*\)
-            </p>
-            <p> Primero vamos a ver que \(\beta\) es linealmente independiente.
-              Supongamos que
-              \[
-              \varphi= c_1 \pi_1+\cdots c_n\pi_n
-              \]
-              es la función idénticamente cero, es decir, para toda \(P\in \mathbb{R}^n\)
-              \[
-              0=\varphi(P)=c_1\pi_1(P)+\cdots c_n\pi_n(P).
-              \]
-
-              Vamos a denotar por \(e_j\)
-              el vector que tiene todas las entradas cero, excepto por la entrada
-              \(j\), donde tiene un 1 (la base canónica).
-
-              Tomando \(P=e_1\) notamos que \(\pi_j(P)=0\) si \(j\ne 1\)
-              y \(\pi_1(P)=1\). Por lo tanto
-              \[
-              0=\varphi(P)=c_1\pi_1(P)+\cdots + c_n \pi_n(P)=c_1
-              \]
-              por lo que \(c_1=0\).
-
-              De manera similar, tomando \(P=e_j\), obtenemos que
-              \(c_j=0\), para toda \(j=1,\dots, n\) y concluimos que
-              \(\beta\) es linealmente independiente.
-
-            </p>
-            <p>
-              Ahora vamos a probar que \(\beta\) genera a \((\mathbb{R})^n\).
-
-              Tomamos \(\psi \in (\mathbb{R}^n)^*\) fijo y arbitrario. Al ser
-              \(\psi \) una función lineal tenemos que, para toda
-              \(P=(p_1,\dots p_n)\in \mathbb{R}^n\):
-              \[
-              \psi(P)=\psi(\sum_{j=1}^n p_j e_j )=\sum_{j=1}^n p_j \psi(e_j).
-              \]
-
-              Dentemos \(A_j=\psi(e_j)\). Con esta notación
-              \[
-              \psi(P)=\sum_{j=1}^n A_j p_j.
-              \]
-              Pero notamos que, \(\pi_j(P)=p_j\), por lo que podemos reescribir
-              la igualdad anterior como
-              \[
-              \psi(P)=\sum_{j=1}^n A_j \pi_j(P), \quad \forall P\in \mathbb{R}^n,
-              \]
-              es decir, como funciones \(\psi\) y \(\sum_{j=1}A_j \pi_j\)
-              son iguales, por lo que concluimos que \(\beta\) genera a
-              \((\mathbb{R}^n)^*\).
-            </p>
-        </div>
-
-
-      </div>
-
-
-
-
-
-
-      <div class="nota-box">
-        <h2 class="number-title"> Nota  </h2>
-        <p>
-          Ahora sí, podemos dar la definición de lo que es una \(1\)-forma
-          y hacer clara la distinción entre lo que es una \(1\)-forma
-          y lo que hace.
-        </p>
-        <p>
-          Una \(1\)-forma constante y continua en \(\mathbb{R}^n\) <b>es</b> simplemente una
-          función lineal de \(\mathbb{R}^n\) a \(\mathbb{R}\).</p>
-        <p>
-          Ahora veamos la notación de las \(dx_j\). Recuerda que la función
-          que se obtiene proyectando sobre la
-          \(j\)-ésima coordenada de
-          \(\mathbb{R}^n\) es una función lineal, la cual vamos a
-          denotar (por el momento) por \(dx_j\), es decir
-          \[
-          dx_j(P)=p_j
-          \]
-          donde \(P=(p_1,\dots, p_n)\).
-        </p>
-        <p> Con esta notación, toda \(1\)-forma constante y continua,  \(\omega\),  
-          es combinación lineal de las proyecciones:
-          \[
-          \omega=A_1dx_1+\cdots + A_n dx_n
-          \]
-          de ahí sale la notación con las \(dx_j\).
-          <p>
-          </p>
-          Nota:
-          en la siguiente sección la notación \(dx_j\)
-          va a significar algo ligeramente distinto.
-        </p>
-        <p> Finalmente, la \(1\)-forma \(\omega\) <b>actua</b>
-          sobre el segmento \(\seg{PQ}\) como:
-          \[
-          \int_{\seg{PQ}}\omega = A_1(q_1-p_1)+\cdots + A_n(q_n-p_n)
-          \]
-          En la notación anterior, \(\omega[\seg{PQ}]=\int_{\seg{PQ}}\omega\).
-        </p>
-
-      </div>
-
-      <div class="definicion-box">
-        <h2 class="number-title" id="Def:1formaDif"> Definición </h2>
-        <p>
-          <ol>
-            <li> Sea \( S \) un subconjunto  \(\mathbb{R}^n\). Una <b>1-forma</b>
-              en \(S \), denotada por \(\omega\), es una función tal que
-          a cada punto \(P\) de \(S\) le asocia una 1-forma constante
-          denotada \(\omega_P\). Si escribimos a la 1-forma en coordenadas \(dx_j\)
-          obtenemos
-          \[
-          \omega_P=A_1(P)dx_1+A_2(P)dx_2 + \cdots + A_n(P)dx_n
-          \]
-          donde las \(A_j\) son funciones \(A_j :S \to \mathbb{R}\), \(j=1,\dots, n\).
-          </li>
-          <li> Si todas las funciones \(A_1,\dots, A_n:S\to \mathbb{R}\)
-            son continuas en \(S\) decimos que \(\omega\) es una 1-forma
-            continua.
-          </li>
-          <li>Si \(S=U\), un conjunto abierto de \(\mathbb{R}^n\)
-          y las todas funciones \(A_1,\dots, A_n:U\to \mathbb{R}\)
-          son diferenciables, decimos que \(\omega\)
-          es una 1-forma diferenciable en \(U\).
-          </li>
-          </ol>
-          <p>Con ésta notación
-          se escribe:
-          \[
-          \omega=A_1dx_1+A_2dx_2+\cdots +A_ndx_n
-          \]
-          </p>
-          <p>
-          Por ejemplo \(\omega= ydx+ xdy\) es una 1-forma diferenciable en \(\mathbb{R}^2\) y
-          \(\eta = \sqrt{y}dx+\sqrt{x}dy \) es una 1-forma
-          diferenciable en \((0,\infty)\times (0,\infty)\). En estos ejemplos,
-          tenemos que las 1-formas constantes, en el punto \((9,16)\in \mathbb{R}^2\),
-          son respectivamente:
-          \[
-          \omega_{(9,16)}=16dx+9dy, \quad \eta_{(9,16)}=4dx+3dy
-          \]
-        </p>
-        <p>
-          <b>Nota:</b> si además las funciones \(A_1,\dots, A_n\) son
-          clase \(C^k\) en \(U\) (para algún \(k=1,2,\dots\)) decimos
-          que la 1-forma diferenciable es clase \(C^k\).
-        </p>
-        <div class=" flexbox video">
-            <a href="https://youtu.be/NMXclu8IxMg" target="_blank" class="hvr-grow"> Video </a>
-        </div>
-      </div>
-
-
-
-      <div class="nota-box">
-        <h2 class="number-title"> Nota </h2>
-        <p>
-          Es buen momento para ver la notación \(dx_j\) otra vez. En la sección
-          pasada, justo al final en la conclusión, se usaba \(dx_j\) para denotar 1-forma constante que es la proyección
-          sobre la
-          \(j\)-ésima coordenada, es decir
-          \[
-          dx_j(p_1,\dots, p_n)=p_j
-          \]
-
-          Pero de ahora en adelante \(dx_j\) va a denotar la 1-forma
-          diferenciable tal que, a cada punto \(p\) del dominio, le
-          asigna la 1-forma constante que es la proyección a la \(j\)-ésima
-          coordenada. Por ejemplo, si escribieramos todos los parámetros
-          para \(dx_j\) tendríamos
-          \[
-          (dx_j)_{(q_1,\dots, q_n)}(p_1,\dots, p_n)=p_j
-          \]
-          donde \((q_1,\dots, q_n)\) es un punto cualquier.
-        </p>
-        <p>
-          Esta distinción puede pensarse como la que se hace entre una
-          una constante y la función constante. Por ejemplo en la función
-          \(f(x)=3\), la función \(f\) sería \(dx_j\) y
-          el 3 sería la proyección en la coordenada j.
-        </p>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Considera la 1-forma diferenciable, \(\omega = (2x+y)dx-(6x+2y)dy\). Encuentra
-        los puntos \(R\) para los cuales:
-        <ol>
-          <li> \(\omega_R= 3dx+4dy\). </li>
-          <li> \(\omega_R = 0 \). </li>
-          <li> \(\omega_R= dx \). </li>
-        </ol>
-
-
-      <button class="respButton hvr-grow"> Respuesta </button>
-      <div class="resp-box">
-
-
-        <p>Primero encontremos \(R\) tal que \(\omega_{R} = 3dx + 4dy\).
-        Entonces tenemos que resolver el siguiente sistema de ecuaciones:
-        </p>
-
-        \[
-         \left\{
-        \begin{array}{cccc}
-        2x & +y & = & 3 \\
-        -6x & -2y & = & 4 \\
-        \end{array} \right.
-        \]
-
-
-        <p>El cual tiene como única solución \(x = -5 \) y \( y = 13\), es decir el
-          punto \(R\) tal que \(\omega_{R} = 3dx + 4dy\), es  \(R = (-5,13)\).
-        </p>
-
-        <p>Ahora encontremos \(R\) tal que \(\omega_{R} = 0\).
-          Nuevamente  tenemos que resolver el siguiente sistema de ecuaciones:
-        </p>
-
-        \[
-         \left\{
-        \begin{array}{cccc}
-        2x & +y & = & 0 \\
-        -6x & -2y & = & 0 \\
-        \end{array} \right.
-        \]
-
-        <p>No es difícil verificar que este sistema tiene como única solución a
-          \(x = 0 \) y \( y = 0\), es decir el punto \(R\) tal que \( \omega_{R} = 0\),
-          es  \(R = (0,0)\).
-        </p>
-
-        <p>Por último, encontremos \(R\) tal que \(\omega_{R} = dx\).
-          Entonces el sistema de ecuaciones a resolver es el siguiente:
-        </p>
-
-        \[
-         \left\{
-        \begin{array}{cccc}
-        2x & +y & = & 1 \\
-        -6x & -2y & = & 0 \\
-        \end{array} \right.
-        \]
-
-
-        <p>El cual tiene como única solución \(x = -1 \) y \( y = 3\), es decir el
-          punto \(R\) tal que \(\omega_{R} = dx\), es  \(R = (-1,3)\).
-        </p>
-
-
-      </div>
-
-    </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>
-          Considera la 1-forma diferenciable, \(\omega=3x^2dx+(y^2+1)dy\). Para los
-          siguientes puntos \(P,Q,R\) y tomando la 1-forma constante \(\omega_R\)
-          calcula \(\int_{\overrightarrow{PQ}} \omega_R \).
-        </p>
-        <ol>
-          <li> \(P=(0,0), Q=(1,1), R= (1/2,1/2) \). </li>
-          <li> \(P=(0,4), Q=(2,2), R= (-1,-1) \). </li>
-          <li> \(P=(0,y), Q=(x,y+1), R=(a,b) \) . </li>
-        </ol>
-
-
-
-        <button class="respButton hvr-grow " > Respuesta </button>
-        <div class="resp-box">
-        <p>
-          <li> Siguiendo la <a href="#Def:1formaDif"> Definición 2.1</a>, en este caso se tiene que
-            \[ \omega_{(1/2,1/2)} = 3(1/2)^2 dx + ((1/2)^2 + 1) dy = \frac{3}{4} dx + \frac{5}{4} dy \]
-            Luego, de la conclusión en la Sección 1 se sigue:
-            \[
-            \int_{\seg{PQ}}\omega_{(1/2,1/2)} = \frac{3}{4}(1 -0)+ \frac{5}{4}(1-0) = \frac{3}{4}+ \frac{5}{4} = 2
-            \]
-            donde \( P=(0,0), Q=(1,1) \)
-          </li>
-          <li> Similarmente, para este inciso se obtiene que: \( \omega_{(-1,-1)} = 3dx + 2dy \) y
-            \(\displaystyle\int_{\seg{PQ}}\omega_{(-1,-1)} = 2\)
-          </li>
-          <li>
-            Finalmente, y de manera análoga se verífica que: \( \omega_{(a,b)} = 3a^{2} dx + (b^{2} + 1) dy\) y
-            \(\displaystyle\int_{\seg{PQ}}\omega_{(a,b)} = 3 a^{2} x + (b^2 + 1)\)
-          </li>
-
-          </ol>
-        </p>
-        </div>
-
-      </div>
-
-
-
-
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Considera las 1-formas diferenciables \(\omega=xdx+ydy\)
-        y \(\eta=ydx+xdy\). Toma
-        puntos cualesquiera \(P=(x_0,y_0), Q=(x_1,y_1)\) y
-        denota por \(R\) a su punto medio. Paras las 1-formas
-        constantes \(\omega_R\) y \(\eta_R\) prueba que
-        \begin{eqnarray*}
-        \int_{\seg{PQ}}\omega_R &=&\frac{1}{2}(x_1^2-x_0^2+y_1^2-y_0^2 ) \\
-        \int_{\seg{PQ}}\eta_R &=& \frac{1}{2}(x_1y_1-x_0y_0)
-        \end{eqnarray*}
-      </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Considera las 1-formas diferenciable \(\omega = -ydx+xdy\)
-        y \(\eta=ydx+xdy\). Por
-        \(P_1,P_2, P_3\) y \(P_4\) denotamos los vértices de un rectángulo
-        centrado en el origen y por \(R_i\) el punto medio de \(\seg{P_{i}P_{i+1}} \), \(i=1,2,3,4 \)
-        donde por conveción ponemos \(P_5=P_1\).
-
-        Prueba que:
-        <ol>
-          <li>
-            \[
-            \sum_{i=1}^4 \int_{\overrightarrow{ P_iP_{i+1} } }\omega_{R_i} = 2A
-            \]
-            donde \(A\) es el área del rectángulo.
-          </li>
-
-          <li>
-            \[
-            \sum_{i=1}^4 \int_{\overrightarrow{P_iP_{i+1}}}\eta_{R_i} =0
-            \]
-          </li>
-        </ol>
-      </div>
-
-
-
-      <div class="definicion-box">
-        <h2 class="number-title" id="Def:derivadaExterior"> Definición </h2>
-        <p>
-          Sea \(U \subseteq \mathbb{R}^n\) un abierto.
-          Dada \(f: U \to \mathbb{R}\), una función de clase \(C^1\), su
-          <b>derivada exterior</b>, denotada \(df\), se define como la
-          1-forma diferenciable dada por
-          \[
-          df= \partial_{x_1}f dx_1+ \partial_{x_2}f dx_2+\cdots + \partial_{x_n}f dx_n
-          \]
-          donde \(\partial_{x_j}f\) denota la derivada parcial de \(f\)
-          con respecto a la variable \(x_j\).
-        </p>
-        <p>
-          Por ejemplo, si \(f(x,y,z)=xy+y^2z\), su derivada exterior es
-          \[
-          df= y dx + (x+2yz)dy+ y^2 dz
-          \]
-          además, si \(P=(1,-2,\pi)\) entonces
-          \[
-          (df)_P=-2dx+(1-4\pi)dy+4dz
-          \]
-        </p>
-
-        <p>
-          <b> Nota: </b> para que \(df\) sea una 1-forma <b>diferenciable</b>
-          (según la <a href="#Def:1formaDif"> definición de 1-forma diferenciable </a>)
-          debemos pedir que cada \(\partial_{x_j}f \),
-          \(j=1,\dots, n\), sea diferenciable, lo cual pasa si la función
-          \(f\) con la que empezamos es clase \(C^2\).
-        </p>
-      </div>
-
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Para cada una de las siguientes funciones, encuentra la derivada
-        exterior y encuentra los puntos \(P\) para los cuales \(df_P=0\).
-        <ol>
-          <li> \(f(x,y,z)= x^2+y^2+z^2 +xy+xz \). </li>
-          <li> \(f(x,y)=e^{xy}\). </li>
-          <li> \(f(x_1,\dots, x_n) = \sum_{i=1}^n (x_1+x_i)^2\). </li>
-        </ol>
-
-        <button class="respButton hvr-grow"> Respuesta </button>
-
-        <div class="resp-box">
-
-          <p>Resolvamos 1. Primero encontremos las parciales de \(f\) con respecto a
-            \(x\), \(y\) y \(z\). Entonces sacando las parciales tenemos
-          </p>
-          \[
-          \begin{array}{ccccc}
-          \partial_{x}f(x, y, z) & = & 2x & +y & +z  \\
-          \partial_{y}f(x, y, z) & = & 2y & +x \\
-          \partial_{z}f(x, y, z)& = & 2z & +x
-          \end{array}
-          \]
-
-          Lo cual nos permite tener la <b>derivada exterior</b> de \(f\), que esta dada por
-          \[
-          df = (2x + y + z)dx + (2y + x)dy + (2z + x)dz
-          \]
-
-          <p>Lo siguiente es encontrar los puntos \(P\) tal que \(df_{P} = 0\).
-          Y para ello tenemos que resolver el siguiente sistema de ecuaciones:
-          </p>
-
-          \[
-           \left\{
-          \begin{array}{ccccc}
-          2x & +y & +z & = & 0 \\
-          x & +2y &  & = & 0 \\
-          x &  & +2z & = & 0
-          \end{array} \right.
-          \]
-
-          <p> Tal sistema de ecuaciones tiene como única solución a \(x = 0\),
-            \(y = 0 \) y \( z = 0\). Por lo tanto el  punto \(P\) tal que \(df_{P} = 0\), es
-            \(P = (0,0,0)\).
-          </p>
-
-          <p>Ahora veamos 2. Nuevamente sacamos las parciales de \(f\) con respecto de
-            \(x\) y \(y\), las cuales son,
-          </p>
-          \[
-          \begin{array}{ccc}
-          \partial_{x}f(x, y) & = & ye^{xy} \\
-          \partial_{y}f(x, y) & = & xe^{xy} \\
-          \end{array}
-          \]
-
-          <p>Lo cual nos permite tener la <b>derivada exterior</b> de \(f\), que esta dada por
-          \[
-          df =  ye^{xy} dx +  xe^{xy} dy
-          \]
-
-          Lo siguiente es encontrar los puntos \(P\) tal que \(df_{P} = 0\).
-          Y para ello tenemos que resolver el siguiente sistema de ecuaciones.
-          </p>
-
-          \[
-           \left\{
-          \begin{array}{ccccc}
-          ye^{xy} & = & 0 \\
-          xe^{xy} & = & 0
-          \end{array} \right.
-          \]
-
-          <p>Como \(e^{xy} > 0\) para toda \((x,y) \in \mathbb{R}^{2}\).
-            Entonces la única solución al sistema de ecuaciones es \(x = 0\) y \(y = 0\).
-            Por lo tanto el  punto \(P\) tal que \(df_{P} = 0\), es  \(P = (0,0)\).
-          </p>
-
-          <p>Por último resolvamos 3. Sacamos las parciales de \(f\) con respecto de
-            \(x_{1}, . . . , x_{n}\), las cuales son,
-          </p>
-          \[
-          \begin{array}{ccc}
-          \partial_{x_{1}}f(x_{1}, x_{2}, . . . , x_{n}) & = & 8x_{1} + \sum_{i=2}^{n}2(x_{1} + x_{i}) \\
-          \partial_{x_{2}}f(x_{1}, x_{2}, . . . , x_{n}) & = & 2(x_{1} + x_{2}) \\
-           & \vdots &  \\
-          \partial_{x_{n}}f(x_{1}, x_{2}, . . . , x_{n}) & = & 2(x_{1} + x_{n})
-          \end{array}
-          \]
-
-
-          <p>Lo cual nos permite tener la <b>derivada exterior</b> de \(f\), que esta dada por
-          \[
-          df = \left( 8x_{1} + \sum_{i=2}^{n}2(x_{1} + x_{i}) \right)dx_{1} + 2(x_{1} + x_{2})dx_{2} + . . . + 2(x_{1} + x_{n}) dx_{n}
-          \]
-
-          <p>Lo siguiente es encontrar los puntos \(P\) tal que \(df_{P} = 0\).
-          Y para ello tenemos que resolver el siguiente sistema de ecuaciones.
-          </p>
-          \[
-           \left\{
-          \begin{array}{ccc}
-           8x_{1} + \sum_{i=2}^{n}2(x_{1} + x_{i}) & = & 0 \\
-           2(x_{1} + x_{2}) & = & 0 \\
-            \vdots &  & \\
-           2(x_{1} + x_{n}) & = & 0
-          \end{array} \right.
-          \]
-
-          <p>Como \(2(x_{1} + x_{i}) = 0\) para \(2 \leq i \leq n\), se sigue que
-          \(\sum_{i=2}^{n}2(x_{1} + x_{i})  =  0\). Lo cual implica que
-          \(8x_{1} + \sum_{i=2}^{n}2(x_{1} + x_{i})  = 8x_{1}\).
-          Pero por otro lado \( 8x_{1} + \sum_{i=2}^{n}2(x_{1} + x_{i})  = 0\),
-          es decir \(x_{1} = 0\). Lo cual implica que para \(2 \leq i \leq n\),
-           \(x_{i} = 0\) ya que \(2(x_{1} + x_{i}) = 0\) y \(x_{1} = 0\).
-          </p>
-
-          <p>Por lo tanto la única solución al sistema de ecuaciones es
-          \(x_{i} = 0\) para toda \(1 \leq i \leq n\). Es decir que el  punto
-          \(P\) tal que \(df_{P} = 0\), es  \(P = (0,0, . . . ,0)\).
-          </p>
-
-
-        </div>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title" id="Ejer:DerivadaCeroConstanteBolas"> Ejercicio </h2>
-        <p>
-          Por \(B_r(P)\) denotamos la bola abierta en \(\mathbb{R}^n\)
-          centrada en \(P\) y de radio \(r\). Sea \(f:B_r(P) \to \mathbb{R}\)
-          una función clase \(C^1\). Demuestra que si \(df =0 \)
-          entonces \(f\) es una función constante.
-
-        </p>
-
-        <button class="respButton hvr-grow"> Respuesta </button>
-                <div class="resp-box">
-                  <div class="video flexbox">
-                    <a href="https://youtu.be/TCWvtH_Mp5A" target="_blank"> Video </a>
-                    </div>
-                  </div>
-      </div>
-
-      <div class="definicion-box">
-        <h2 class="number-title" id="Def:1formaExacta"> Definición </h2>
-        <p>Una 1-forma diferenciable \(\omega \) se
-          llama <b>exácta</b> si existe una función diferenciable \(f\) tal que
-          \[
-          df = \omega
-          \]
-          Si escribimos \(\omega = A_1 dx_1 + \cdots + A_n dx_n\),
-          lo anterior equivale a encontrar una función \(f\) tal que
-          \begin{equation}\label{Eqn:1-formaExacta}
-          \partial_{x_1}f=A_1 , \cdots, \partial_{x_n} f=A_n
-          \end{equation}
-          En el fondo, decidir que una 1-forma \(\omega=A_1dx_1+\cdots +A_ndx_n\)  es
-          exácta es equivalente a decir que el campo vectorial \(\mathbb{F}=(A_1,\dots, A_n)\) es conservativo.
-          A decir  verda el nombre de exácta viene de ecuaciones diferenciales, como se menciona
-          en el ejercicio siguiente.
-        </p>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-
-        <p>
-          Una ecuación diferencial de la forma
-          \begin{equation}\label{Eqn:EcuDifExact}
-          M(x,y)+N(x,y)\frac{dy}{dx}=0
-          \end{equation}
-          se llama exácta, si existe una función escalar \(f(x,y) \) tal que
-          \[
-          \partial_x f(x,y)=M(x,y) \quad \textrm{y} \quad \partial_y f(x,y)=N(x,y).
-          \]
-          Si es que pudíesemos multiplicar \eqref{Eqn:EcuDifExact}
-          por \(dx\) tendríamos que el lado izquierdo es \(Mdx+Ndy\), una 1-forma
-          diferencial. Lo anterior claro está es sólo un truco para
-          recordar que a toda ecuación diferencial de la forma
-          \eqref{Eqn:EcuDifExact} le podemos asociar una 1-forma. En esta notación la condición de que la ecuación
-          diferencial sea exácta es lo mismo que la 1-forma sea exácta.
-        </p>
-        <p>Supongamos que \(U \subseteq \mathbb{R}^2\) es un
-          abierto y \(F,G: U \to \mathbb{R}\) son funciones
-          clase \(C^1\) en \(U\) y que \(G\) nunca se anula en \(U \).
-
-          Consideremos la ecuación diferencial
-          
-          \begin{equation}\label{Eqn:EcuDifExactEjer}
-          F(x,y)-G(x,y)\frac{dy}{dx}=0
-          \end{equation}
-          
-          donde \(y\) denota una función que depende de \(x\).
-
-          A ésta ecuación diferencial le asociamos la 1-forma
-          \[
-          \omega = Fdx-Gdy
-          \]
-          Supongamos que existe
-          una función clase \(C^1\), \(f:U \to \mathbb{R}\), tal que
-          \(\omega=df\) (es decir, \(\omega\)
-          es exácta). Prueba que las
-          curvas de nivel de \(f\) son soluciones de la ecuación diferencial
-          \eqref{Eqn:EcuDifExactEjer}.
-
-        </p>
-
-        <button class="respButton hvr-grow"> Respuesta </button>
-
-          <div class="resp-box">
-            Ya que suponemos que \(df = Fdx- Gdy\), se sigue
-            (de la definición de <a href="#Def:derivadaExterior">derivada exterior</a>)
-            que
-            \[
-            \partial_x f = F \quad  \textrm{y} \quad \partial_y f=-G
-            \]
-            en \( U \).
-
-            Ahora consideremos una curva de nivel de \(f\)
-            \[
-            S=\{(x,y): f(x,y)=c\}
-            \]
-            y tomemos un punto \( (x_0,y_0)\in S\) arbitrario.
-
-            Ya que \(G\) no se anula en \(U\) y \(\partial_yf(x_0,y_0)=-G(x_0,y_0)\ne 0\)
-            por el teorema de la función inversa existe una vecindad de \(x_0\)
-             y una función \(y\), definida  y diferenciable en ésta vecindad tal que
-             \[
-             f(x,y(x))=c.
-             \]
-
-             Derivando la ecuación anterior con respecto a \(x\) (usando la regla de la cadena )
-             llegamos a que
-             \begin{eqnarray*}
-             0&= \partial_xf(x,y(x))+\partial_yf(x,y(x))y'(x)=F(x,y(x))-G(x,y(x))\frac{dy(x)}{dx} 
-             \end{eqnarray*}
-             y por lo tanto \(y\) es una solución para \eqref{Eqn:EcuDifExactEjer}.
-
-
-
-          </div>
-      </div>
-
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>Para las siguientes 1-formas diferenciables sobre \(\mathbb{R}^2\)
-          encuentra cuales son exáctas y trata de escribirlas de la
-          forma \(df\), donde \(f\) es una función clase \(C^1\).
-        </p>
-        <ol>
-          <li> \(3y dx+ 3xdy \). </li>
-          <li> \( 7xdx+6ydy \).</li>
-          <li> \( -ydx + x dy \).</li>
-        </ol>
-      </div>
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        <p>
-          Sea \(U \subseteq \mathbb{R}^n\) un subconjunto abierto y
-        \(\omega = \sum_{j=1}^n A_jdx_j\) una 1-forma diferenciable
-        sobre \( U \). Dada \(f: U\to \mathbb{R}\) una función clase \(C^1\)
-        definimos el producto de \(f\) con \(\omega\) como la
-        1-forma diferenciable en \(U\) tal que, para \(P\in U\):
-        \[
-        \eta_P= f(P)A_1(P)dx_1+f(P)A_2(P)dx_2+\cdots + f(P)A_n(P)dx_n.
-        \]
-
-        Prueba que si \(f,g:U \to \mathbb{R}\) son clase \(C^1\)
-        en \(U\) entonces
-        \[
-        d(fg)=fdg+g df
-        \]
-        donde \(df\) y \(dg\) denotan las <a href="#Def:derivadaExterior">derivadas exteriores</a>
-        de \(f\) y \(g\) respectivamente.
-
-        </p>
-        
-
-        <button class="respButton hvr-grow"> Respuesta  </button>
-        <div class="resp-box">
-        <p>
-          Inmediatamente de la <a href="#Def:derivadaExterior"> Definición 2.7</a> se sigue que:
-          \[ d (fg) = \partial_{x_1} (fg) dx_1 + \partial_{x_2} (fg) dx_2 + \cdots +
-          \partial_{x_n}(fg)
-          d_{x_n} \]
-        </p>
-
-        <p>
-          Sin embargo, para cada \( i=1,2,\ldots, n \) sabemos que \( \partial_{x_i} (fg) = f \partial_{x_i} (g) + g
-          \partial_{x_i} (f)\), por lo tanto
-        </p>
-        <p>
-          \begin{align*} d(fg) &= \sum_{i=1}^n [ f \partial_{x_i} (g) + g
-          \partial_{x_i} (f) ] dx_{i}\\ &= \sum_{i=1}^n f \partial_{x_i} (g) dx_{i} + \sum_{i=1}^n g
-          \partial_{x_i} (f) dx_{i}\\
-          &= f dg + g df
-          \end{align*}
-          donde la última igualdad se tiene por la definición del producto de una función con una \(1\)- forma
-          diferenciable.
-          </p>
-        </div>
-      </div>
-
-
-
-      <!--<div class="ejercicio-box">
-        <h2 class="number-title" id="Def:1formacerrada"> Ejercicio </h2>
-        <p>Sea \(U \subseteq \mathbb{R}^2\) y \(\omega=Adx+Bdy\) una 1-forma
-          diferencial sobre \(U\). Decimos que \(\omega \) es <b>cerrada</b> si
-          \[
-          \partial_y A= \partial_x B, \quad \textrm{en \(U\)}.
-          \]
-        </p>
-        Prueba que toda 1-forma diferenciable clase \(C^1\) y exácta
-        es también cerrada.
-        <p>
-          Sugerencia: igualdad de las derivadas parciales mixtas.
-        </p>
-
-      </div>-->
-
-      <div class="nota-box">
-        <h2 class="number-title" id="Conclu:S2"> Nota </h2>
-        <p>
-        Recordemos que el conjunto de funcions lineales
-        que van de \(\mathbb{R}^n\) a \(\mathbb{R}\) está
-        denotado por \((\mathbb{R}^n)^*\) (y es llamado el dual). Con
-        ésta notación, una 1-forma diferenciable definida
-        en el abierto \(U \subseteq \mathbb{R}^n\)es una función
-        \begin{eqnarray*}
-        \omega:U &\to & (\mathbb{R}^n)^* \\
-        P &\mapsto & \omega_P
-        \end{eqnarray*}
-        de tal forma que al escribir \(\omega_P\) como
-        combinación lineal de la base \(\{dx_1,\dots, dx_n\}\)
-        \[
-          \omega_P=A_1(P)dx_1+\cdots +A_n(P)dx_n
-        \]
-        las funciones \(A_j:U \to \mathbb{R}\), \(j=1,\dots, n\),
-        son diferenciables en \(U\).
-        </p>
-        <p> Para terminar queremos resaltar una observación que permite
-          intercambiar el punto de vista entre 1-formas  y
-          campos vectoriales:
-        </p>
-        <p>
-          <div style="text-align:center;">
-            <b>"Hay una biyección entre 1-formas diferenciables
-          y campos vectoriales diferenciables"</b>
-          </div>
-          Para ver esto, recordemos que un campo vectorial,
-          definido en \(U\subseteq \mathbb{R}^n\), es una función
-          vectorial \(\mathbb{F}:U\to \mathbb{R}^n\) y es diferenciable
-          si, cuando escribimos sus coordenadas \(\mathbb{F}=(f_1,\dots, f_n)\),
-          las funciones \(f_1,\dots, f_n\), son funciones diferenciables en \(U\). Entonces la biyección
-          entre 1-formas diferenciables en \(U\) y campos vectoriales
-          diferenciable en \(U\) está dada por:
-          \[
-          \omega= A_1dx_1+\cdots +A_ndx_n \Leftrightarrow \mathbb{F}=(A_1,\dots, A_n)
-          \]
-
-        </p>
-      </div>
-
-
-
-
-
-      <div class="nota-box ">
-        <h2 class="number-title"> Nota  </h2>
-        <h3> La integral de 1-formas</h3>
-        <p>
-          Vamos a motivar la
-          definición de integral de línea a partir de la integral de
-          1-formas constantes. La discusión se centra en 1-formas en
-          \(\mathbb{R}^3\) pero se puede extender de manera natural a
-          cualquier \(\mathbb{R}^n\).
-        </p>
-        <p>
-          Si \(\omega=Adx+Bdy+Cdz\) es una 1-forma constante (y continua)
-          en \(\mathbb{R}^3\) encontramos
-          en la sección 1 que
-          \[
-          \int_{\seg{PQ}}\omega =A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)
-          \]
-          donde \(P=(x_0,y_0,z_0), Q=(x_1,y_1,z_1)\).
-
-        </p>
-      <p>
-          Partiendo de lo anterior ahora queremos definir \(\int_\gamma \omega \)
-          (integral de línea) donde \(\gamma\) es una trayectoria parametrizada
-          suave, \(\omega\) es una 1-forma
-          diferenciable y queremos que siga satisfaciendo las
-          propiedades 1, 2  (adivitidad) y 3 (respeta orientaciones)
-          de la <a href="./S10.html#Def:1forma">Definición 10.3</a>. 
-          Nota: se verá más adelante que la propiedad 4 (invriante bajo traslaciones)
-          sale automáticamente.
-      </p>
-
-        <p>
-          Para ser más específicos, vamos a suponer que \(U\) es un abierto,
-          \(\omega = Adx+Bdy+Cdz\) es una 1-forma diferenciable
-          en \(U\) y \(\gamma:[a,b] \to \mathbb{R}^3\) es una trayectoria
-          parametrizada suave
-          cuya traza está contenida en \(U\).
-
-          Ya que sabemos cómo integrar sobre segmentos de recta, iniciamos
-          aproximando \(\gamma\) con segmentos de recta. Supongamos que
-          escribimos las funciones coordenadas de \(\gamma \) como:
-          \[
-          \gamma(t)=(x(t), y(t), z(t))
-          \]
-          y consideramos una partición de \([a,b]\), \(\{a=t_0<\cdots < t_n=b\} \).
-
-          Para dicha partición denotamos \(P_i=\gamma(t_i)\), \(i=0,\dots, n\)
-          y \(R_i=\gamma(t_i^*)\) donde \(t_i^*\) es un punto arbitrario
-          de \([t_{i-1}, t_i]\). El punto \(R_i\) es el punto que vamos a utilizar para
-          aproximar la 1-forma en el intervalo \([t_{i-1},t_{i}]\), es decir,
-          en vez de tomar la 1-forma diferenciable \(\omega\) vamos a
-          reemplazarla por la 1-forma constante \(\omega_{R_i}\). Entonces
-          \[
-          \int_{\seg{P_{i-1}P_{i}}}\omega_{R_i}=A(R_i)(x(t_i)-x(t_{i-1}))
-          +B(R_i)(y(t_i)-y(t_{i-1}))
-          +C(R_i)(y(t_i)-y(t_{i-1}))
-          \]
-          y uno puede pensar a
-          \begin{eqnarray*}
-          \sum_{i=1}^n \int_{\seg{P_{i-1}P_i}}\omega_{R_i}&=&\sum_{i=1}^n
-          A(R_i)(x(t_i)-x(t_{i-1})) \\
-          &+&\sum_{i=1}^nB(R_i)(y(t_i)-y(t_{i-1}))\\
-          &+&\sum_{i=1}^nC(R_i)(z(t_i)-z(t_{i-1}))
-          \end{eqnarray*}
-          como una aproximación de lo que debería de ser \(\int_{\gamma}\omega\).
-
-          Si analizamos cada suma por separado, digamos la correspondiente a \(dx\),
-          obtenemos
-          \begin{equation}\label{Eqn:1}
-          \sum_{i=1}^nA(R_i)(x(t_i)-x(t_{i-1}))=\sum_{i=1}^n A(\gamma(t_i^*))(x(t_{i-1})-x(t_i)).
-          \end{equation}
-          Lo que descubrio la gente es que \eqref{Eqn:1} se parece
-          a una suma de Riemann. Recordemos que si \(f:[a,b]\to \mathbb{R}\)
-          es una función continua en \([a,b]\), una suman de Riemann para
-          \(f\) es:
-          \[
-          \sum_{i=1}^n f(t_i^*)(t_i-t_{i-1})
-          \]
-          donde las \(t_i\) y \(t_{i}^*\) son como antes. Además, si suponemos
-          que la partición es homogenea (o que la norma de la partición tiende
-          a cero), se tiene el siguiente teorema
-          <p id="Eqn:limiteSumaRimeann">
-          \[
-          \lim_{n\to \infty}\sum_{i=1}^n f(t_i^*)(t_i-t_{i-1})=\int_a^b f(t)dt
-          \]
-          </p>
-          (es en esta identidad donde la continuidad de \(f\) es esencial).
-        </p>
-        <p>
-          Para ver a \eqref{Eqn:1} como una suma de Riemann el ingrediente
-          crucial es el Teorema del Valor Medio para derivadas, pues al ser
-          \(x:[a,b]\to \mathbb{R}\) una función de clase \(C^1\) tenemos
-          que existe \(a_i\in [t_{i-1}, t_i]\) para el cual
-          \[
-          x(t_i)-x(t_{i-1})=x'(a_i)(t_i-t_{i-1})
-          \]
-          por lo que \eqref{Eqn:1} puede reescribirse como (tomando \(t_i^*=a_i\))
-          \[
-          \sum_{i=1}^n A(\gamma(a_i))x'(a_i)(t_i-t_{i-1})
-          \]
-          Tomando \(f(t)=A(\gamma(t))x'(t)\) concluimos que
-          \[
-          \lim_{n\to \infty} \sum_{i=1}^n A(\gamma(a_i))x'(a_i)(t_i-t_{i-1})=
-          \int_{a}^b A(\gamma(t))x'(t)dt.
-          \]
-          De manera similar, existen \(b_i,c_i\in [t_{i-1},t_i] \) tales que:
-          \[
-          \lim_{n\to \infty} \sum_{i=1}^n B(\gamma(b_i))y'(b_i)(t_i-t_{i-1})=
-          \int_{a}^b B(\gamma(t))y'(t)dt.
-          \]
-          \[
-          \lim_{n\to \infty} \sum_{i=1}^n C(\gamma(c_i))z'(c_i)(t_i-t_{i-1})=
-          \int_{a}^b C(\gamma(t))z'(t)dt.
-          \]
-          Todo el  trabajo anterior justifica que definamos
-          \[
-          \int_\gamma \omega  =\int_{a}^b A(\gamma(t))x'(t)+B(\gamma(t))y'(t) +
-          C(\gamma(t))z'(t)dt
-          \]
-
-        </p>
-
-        <div class="video flexbox">
-            <a href="https://youtu.be/Gvp_aezssc8">Video</a>
-          </div>
-      </div>
-
-      <div class="definicion-box">
-        <h2 class="number-title" id="Def:Int_Lin"> Definición</h2>
-        <p>
-          Sea \(U \subseteq \mathbb{R}^n\) un abierto, \(\omega=\sum_{j=1}^n A_j dx_j\)
-        una 1-forma continua  en \(U\) y
-        \(\gamma(t)=(\gamma_1(t), \dots, \gamma_n(t))\), \(t\in [a,b]\) una trayectoria
-        parametrizada suave
-        cuya traza esté contenida en \(U\). Definimos la integral de línea
-        de \(\omega\) a lo largo de \(\gamma \) como
-        \[
-        \int_\gamma \omega :=\int_a^b \sum_{j=1}^n A_j(\gamma(t))\gamma_j'(t)dt
-        \]
-        </p>
-        
-      </div>
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio</h2>
-        <p>
-          Sea \(U\subset \mathbb{R}^n\) un abierto convexo y \(\omega\) una 1-forma constante y 
-          continua en \(U\). Entonces para todos \(P,Q\in U\) y \(S\in \mathbb{R}^n\)
-          tal que \(P_S=P+S, Q_S=Q+S \in U\) se tiene que 
-          \[
-          \int_{\overrightarrow{PQ}} \omega = \int_{\overrightarrow{P_SQ_S}}\omega
-          \]
-        </p>
-
-      </div>
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-
-        <p>
-          Calcula las siguientes integrales de línea de las 1-formas
-          sobre las curvas dadas.
-        </p>
-        <ol>
-          <li>  \(\alpha\) es el segmento de
-          recta que va de \(P=(1,1)\) a \(Q=(3,5)\) y
-           \[
-           \omega= (2x-y)dx+(y-x)dy
-           \]
-         </li>
-          <li> \(\alpha\) es
-          la parte de la parábola \(y=x^2\) que va de \((-1,1)\) a
-          \((1,1)\) y
-          \[
-          \omega=(x^2-y^2)dx+(xy-1)dy
-          \]
-
-          </li>
-          <li> \(\alpha=(t,t^2,t)\),
-            \(t\in [0,1]\) y
-            \[
-            \omega = (xz)dx - (z^2)dy+ (x+y)dz
-            \]
-            </li>
-          <li>
-           \(\alpha\) es la circunferencia de radio \(r\) centrada
-            en el origen, recorrida en el sentido positivo y
-            \[
-            \omega= \frac{x+y}{x^2+y^2}dx + \frac{x-y}{x^2+y^2}dy
-            \]
-          </li>
-          </ol>
-          <button class="respButton hvr-grow"> Respuesta de 1 y 2</button>
-        <div class="resp-box">
-          <p>
-<ol>
-<li>
-El segmento de recta de  \( P = (1,1)\) a \( Q=(3,5) \),  queda determinado por la  curva \(\alpha \colon [0,1] \to
-\mathbb{R}^2 \), definida como
-
-\[\alpha(t) = (\alpha_1(t), \alpha_2(t)) :=  ((1-t) + 3t, (1-t) + 5t)= (1+2t, 1+4t).\]
-
- De acuerdo a la  <a href="S2.html#Def:1formaDif"> Definición 2.1</a> como las funciones
- \( A_1(x,y) := 2x - y\) y \(A_2(x,y) := y-x \) son clase \( C^1\) en \( \mathbb{R}^2\),  \(\omega= (2x-y)dx+(y-x)dy \)
-  es una \( 1\)-forma diferenciable clase \( C^1 \)  en todo \( \mathbb{R}^2 \).  Además, es claro que  \( \alpha\) es una curva suave
-cuya traza siempre se encuentra contenida en \(\mathbb{R}^2 \). Por lo tanto, siguiendo la
- <a href="#Def:Int_Lin"> Definición 4.2</a> se tiene que:
-
-\begin{align*}
-  \int_\alpha \omega &:=\int_0^1 [A_1(\alpha(t))\alpha_1'(t) + A_2(\alpha(t))\alpha_2'(t) ] dt\\
-   &= \int_0^1 A_1(\alpha(t))\alpha_1'(t)  dt + \int_0^1 A_2(\alpha(t))\alpha_2'(t)  dt\\
-  &= \int_0^1 2dt + \int_0^1 8t dt\\
-  &= 2(1) + 8(1/2)\\
-  &= 6
-\end{align*}
-
-
-</li>
-
-
-<li>
-\(\alpha\) es la parte de la parábola \(y = x^{2}\) que va de \((-1, 1) \)  a \( (1, 1)\) y
-\[
-\omega = (x^{2} - y^{2})dx + (xy - 1)dy
-\]
-
- Una parametrización para esta curva puede ser la función \(\alpha : [-1, 1] \subseteq \mathbb{R} \rightarrow \mathbb{R}^{2}\) definida como:
- \[
- \alpha(t) = (x(t), y(t)) = (t, t^{2}) .
- \]
-
-Es claro que \(\alpha\) es una curva suave y, que en efecto, parametriza a la parábola \(y = x^{2}\) que va de \((-1, 1) \)  a \( (1, 1)\).
-Lo siguiente es obtener la derivada de \(\alpha\), la cual es:
-\[
-\alpha^{\prime}(t) = (x^{\prime}
-(t), y^{\prime}(t)) = (1, 2t)
-\]
-donde \(t \in (-1, 1)\). Entonces la integral de línea de \(\omega\) a lo largo de \(\alpha\) es:
-
-\begin{align*}
-\int_{\alpha}\omega & = \int_{-1}^{1}(x(t)^{2} - y(t)^{2})x^{\prime}(t) + (x(t)y(t) - 1)y^{\prime}(t) \\
- & = \int_{-1}^{1} \left[(t^{2} - t^{4}) + (t\cdot t^{2} - 1)\cdot(2t)\right] dt \\
- & = \int_{-1}^{1} \left[ t^{4} + t^{2} - 2t \right] dt \\
- & = \dfrac{16}{15}
-\end{align*}
-
-Por lo tanto \(\int_{\alpha}\omega  = \frac{16}{15}\).
-
-
-
-</li>
-</ol>
-          </p>
-        </div>
-
-      </div>
-
-
-
-
-
-
-      <div class="ejercicio-box">
-        <h2 class="number-title"> Ejercicio </h2>
-        Calcula \(\int_\alpha \omega\) para las siguientes
-        1-formas y curvas.
-        <ol>
-          <li>
-              \(\alpha\) es el triángulo con vértices \((0,0), (1,1), (-1,1)\),
-              recorrido en el sentido positivo y
-              \[
-                \omega= (x+y)dx+(x-y)dy
-              \]
-          </li>
-          <li> \(\alpha\) es el cuadrado con vértices
-            \( (1,1), (-1,1) , (-1,-1), (1,-1)\), recorrido
-            en el sentido positivo  y
-          \[
-          \omega= -ydx+xdy
-          \]
-        </li>
-        <li>
-          \(\alpha\) es el cuadrado con vértices
-          \((2,0), (0,2), (-2,0), (0,-2)\), recorrido en el
-          sentido positivo y
-          \[
-          \omega= \frac{dx+dy}{|x|+|y|}
-          \]
-        </li>
-
-        <li>
-          \(\alpha\) es la curva dada por \(\{(x,y):\max\{|x|,|y|=1\}\}\)
-          recorrida en el sentido positivo y
-          \[
-          \omega= \frac{2xy}{|x|+|y|}dx+ \frac{x}{|x|+|y|}dy
-          \]
-
-        </li>
-
-        </ol>
-
-        <button class="respButton hvr-grow"> Respuesta de 1 y 2</button>
-    <div class="resp-box">
-      <p>
+<div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+        Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto. 
+        Una 1-forma en $U$ es una expresión de la forma
+        $$\omega = \sum_{i=1}^n f_i dx_i,$$
+        donde cada $f_i:U\to \mathbb{R}$ es una función
+        y las $dx_1,\dots, dx_n$ no las definimos por el momento, 
+        sólo diremos que son un tipo de vectores, en un espacio vectorial 
+        abstracto. Es más, el conjunto $\{dx_1,\dots, dx_n\}$ es una base para este espacio vectorial. 
+    </p>
+    <ul>
+      <li>
+        Si cada $f_i$ es continua en $U$ decimos que $\omega$ es una 1-forma continua en $U$.
+      </li>
+      <li>
+        Si cada $f_i$ es diferenciable en $U$ decimos que $\omega$ es una 1-forma diferenciable en $U$.
+      </li>
+      <li>
+        Si cada $f_i$ es de clase $C^k$ decimos que $\omega$ es una 1-forma de clase $C^k$ en $U$ y así 
+        en general.
+      </li>
+    </ul>
+    <p>
+      Ahora, las 1-formas son un tipo de funciones, así que las podemos 
+      evaluar en un punto $p\in U$ y al evaluarlas obtenemos una expresión 
+      como 
+      \[
+      \omega(p) = \sum_{i=1}^n f_i(p) dx_i.
+      \]
+      En este punto, como cada $f_i(p)$ es un escalar podemos 
+      pensar a $\omega(p)$ como una combinación lineal de los vectores $dx_i$.
+    </p>
+    <p>
+      Por ejemplo:
+      \[
+      \omega(x_1, x_2) = (3x_1+2x_2)dx_1 + 5 dx_2
+      \] 
+      es una 1-forma diferenciable en $\mathbb{R}^2$. Si evaluamos en el punto $(1,2)$ obtenemos
+      \[
+      \omega(1,2) = (3\cdot 1 + 2\cdot 2)dx_1 + 5 dx_2 = 7 dx_1 + 5 dx_2,
+      \]
+      una combinación lineal de los vectores $dx_1$ y $dx_2$.
+    </p>
+    <p>
+      Otro ejemplo:
+      \[
+      \omega(x_1, x_2, x_3) = \left(\frac{x_2}{x_1^2+x_2^2+x_3^2}\right)dx_1 + \left(\frac{-x_1}{x_1^2+x_2^2+x_3^2}\right) dx_2 + \left(\frac{x_3}{x_1^2+x_2^2+x_3^2}\right)dx_3
+      \]
+      es una 1-forma diferenciable en $\mathbb{R}^3\setminus \{(0,0,0)\}$. Evaluando en el punto $(1,2,3)$ obtenemos
+      \[
+      \omega(1,2,3) = \frac{2}{14}dx_1 + \frac{-1}{14} dx_2 + \frac{3}{14}dx_3 = \frac{1}{7}dx_1 - \frac{1}{14} dx_2 + \frac{3}{14}dx_3
+      \]
+      una combinación lineal de los vectores $dx_1$, $dx_2$ y $dx_3$.
+    </p>
+    <p>
+      Nota: si estamos en $\mathbb{R}^2$ en vez de $dx_1, dx_2$ podemos usar $dx, dy$ o si 
+      estamos en $\mathbb{R}^3$ podemos usar $dx, dy, dz$. 
+    </p>
+</div>
+
+
+<div class="nota-box">
+  <h2 class="number-title"> Nota </h2>
+  <p>
+    El espacio vectorial generado por los vectores $dx_i$ 
+    se llama el espacio de 1-formas constantes en $\mathbb{R}^n$ y sus elementos son 
+    expresiones de la forma 
+    \[
+      \sum_{i=1}^n a_i dx_i, \quad a_i\in\mathbb{R}.
+    \]
+  </p>
+  <p>
+    Como $\{dx_i\}_{i=1}^n$ es una base para este espacio, 
+    el espacio de 1-formas constantes en $\mathbb{R}^n$ es de dimensión $n$.
+  </p>
+</div>
+
+<div class="definicion-box">
+  <h2 class="number-title"> Definición </h2>
+  <p>
+    Sea $U\subseteq \mathbb{R}^n$  un subconjunto abierto y
+    $\omega = \sum_{i=1}^n f_i dx_i$
+    una 1-forma continua en $U$. 
+  </p> 
+  <p>
+    Dada $\gamma \subseteq U$ una curva suave (ó suave a trozos) definimos
+    la integral de $\omega$ a lo largo de $\gamma$ como
+    \[
+    \int_\gamma \omega = \int_\gamma \mathbb{F} d\gamma,  
+    \]
+    donde $\mathbb{F}$ es el campo en $U$ dado por $\mathbb{F}=(f_1,\dots, f_n)$. En 
+    concreto, si $\gamma:[a,b]\to U$ es una curva suave con parametrización 
+    $\gamma(t)=(x_1(t),\dots, x_n(t))$ entonces:
+    \[
+    \int_\gamma \omega = \int_a^b \sum_{i=1}^n f_i(\gamma(t)) x_i'(t) dt.
+    \]
+  </p>
+
+</div>
+
+<div class="definicion-box">
+  <h2 class="number-title"> Definición </h2> 
+  <p>
+    Dada $f:U\to \mathbb{R}$ una función diferenciable en $U$, 
+    definimos la derivada exterior de $f$ como la 1-forma dada por 
+    \[
+    df = \sum_{i=1}^n \frac{\partial f}{\partial x_i} dx_i.
+    \]
+  </p>
+  <p>
+    Por ejemplo si $f(x,y)=\frac{x}{x^2+y^2}$ entonces 
+    \[
+      df=\frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy = \frac{y^2-x^2}{(x^2+y^2)^2} dx - \frac{2xy}{(x^2+y^2)^2} dy.
+    \]  
+    una 1-forma diferenciable en $\mathbb{R}^2\setminus \{(0,0)\}$.
+  </p>
+  <p>
+    Notas.
+  </p>
+  <ol>
+    <li>
+      Si $f$ es de clase $C^k$ entonces $df$ es de clase $C^{k-1}$, es decir la 
+    derivada exterior baja un grado la diferenciabilidad de la función ($df$ es "menos suave"
+    que $f$).
+    </li> 
+    <li>
+      Las funciones $f$ y $df$ viven en espacios totalmente distintos. Una es una función 
+      escalar, ya conocida de los cursos de cálculo, pero $df$ es algo completamente nuevo:
+      una 1-forma.
+    </li>
+  </ol>
+
+  </div>
+
+
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Tal vez lo más importante de las 1-formas es que tienen una 
+      estructura algebraica muy rica. 
+    </p>
+    <p>
+      Para empezar tenemos que $\{dx_1,\dots, dx_n\}$ es una base para 
+      un espacio vectorial de dimensión $n$.
+    </p>
+    <p>
+      Además de la estructura de espacio vectorial los vectores $dx_i$ poseen 
+      un producto, llamado producto exterior y que vamos a denotar por 
+      $\wedge$. Este producto no lo vamos a definir 
+      en éste momento pero vamos a dar sus propiedades más importantes:
       <ol>
         <li>
-        Sea \( \beta \colon [0,3] \to \mathbb{R}^{2} \) definida por
-
-        \[
-        \beta(t) : = \begin{cases}
-        \beta_1(t)= (\beta_{1_1}(t), \beta_{1_2}(t)):= (t,t)  & \text{ si } t \in [0,1]\\
-        \beta_2(t)=(\beta_{2_1}(t), \beta_{2_2}(t)) := (3-2t,1) & \text{ si } t \in [1,2]\\
-        \beta_3(t) = (\beta_{3_1}(t), \beta_{3_2}(t)):= (t -3,3-t) & \text{ si } t \in [2,3]
-        \end{cases}
-       \]
-       No es difícil ver que  \(\beta\) es una curva suave a trozos y que en efecto \(\beta\) tiene como traza el triángulo
-       con vértices \(P:= (0,0),  Q:=(1,1)\) y \(R:=(-1,1)\), recorrido en el sentido positivo. Entonces  para la
-       forma diferencial de clase \( C^{1}\)  \( \omega :=(x+y)dx+(x-y)dy \) haciendo \( A_{1}(x,y):= x+y \) y \( A_{2}(x,y):= x-y \)
-       de la  <a href="#Def:Ext_Int_Lin" >  Definición 4.7</a>  se tiene que:
-       \[
-       \begin{align*} \int_\beta \omega &= \sum_{j=1}^3 \int_{\beta_j} \omega\\
-       &= \sum_{j=1}^3 \int_{j-1}^{j} \sum_{i=1}^2 A_{i}(\beta_{j}(t))\beta_{j_i}'(t)dt \\
-       &= 1 - 2 + 1\\
-       &= 0
-      \end{align*}
-      \]
-
+          El producto exterior es bilineal:
+          \begin{eqnarray*}
+          dx_i\wedge (adx_j+bdx_k) &=& a dx_i\wedge dx_j + b dx_i\wedge dx_k,\\
+          (adx_i+bdx_j)\wedge dx_k &=& a dx_i\wedge dx_k + b dx_j\wedge dx_k,
+          \end{eqnarray*}
+          donde $a,b\in\mathbb{R}$.
         </li>
-
         <li>
-          Primero parametricemos los segmentos del cuadrado con vértices
-          \(P_{1} = (1,1), P_{2} = (-1, 1), P_{3} = (-1, -1) \text{ y } P_{4} = (1, -1)\).
-          Sean  \(\alpha_{i} : [0,1] \subseteq \mathbb{R} \rightarrow \mathbb{R}^{2}\)
-          con \(i = 1, 2, 3, 4\) funciones definidas como:
+          El producto exterior es compatible con la multiplicación escalar:
+          \[
+          (adx_i)\wedge dx_j=dx_i\wedge (adx_j)=a(dx_i\wedge dx_j),
+          \]
+          donde $a\in\mathbb{R}$.
+        </li>
+        <li>
+          El producto exterior es antisimétrico:
+          \[
+          dx_i\wedge dx_j = - dx_j\wedge dx_i.
+          \]
+        </li>
+        <li>
+          Para todo $i$ se cumple que
+          \[
+          dx_i\wedge dx_i = 0.
+          \]
+        </li>
+        <li>
+          El producto exterior es asociativo:
+          \[
+          dx_i\wedge (dx_j\wedge dx_k) = (dx_i\wedge dx_j)\wedge dx_k.
+          \]
+        </li>
+       
+      </ol> 
+    </p>
+    <p>
+      Es importante decir que NO hemos dicho qué es $dx_i\wedge dx_j$, sólo vimos sus propiedades y por
+      el momento no es necesario, sólo se necesita saber que $dx_i\wedge dx_j$ es un nuevo tipo de vector.
+    </p>
+  </div>
 
-          \begin{eqnarray*}
-          \alpha_{1}(t)  =   (x_{1}(t), y_{1}(t))  =   (1 - 2t, 1) & \Rightarrow  & \alpha_{1}^{\prime}(t)  =  (x_{1}^{\prime}(t), y_{1}^{\prime}(t))  =   (- 2, 0) \\
-          \alpha_{2}(t)  =  (x_{2}(t), y_{2}(t))  =  (-1, 1 - 2t) & \Rightarrow  & \alpha_{2}^{\prime}(t)  =  (x_{2}^{\prime}(t), y_{2}^{\prime}(t))  =   (0, -2) \\
-          \alpha_{3}(t)  =  (x_{3}(t), y_{3}(t))  =  (2t -1, -1) & \Rightarrow & \alpha_{3}^{\prime}(t)  =  (x_{3}^{\prime}(t), y_{3}^{\prime}(t))  =   ( 2, 0) \\
-          \alpha_{4}(t)  =  (x_{4}(t), y_{4}(t))  =  (1, 2t - 1) & \Rightarrow  & \alpha_{4}^{\prime}(t)  =  (x_{4}^{\prime}(t), y_{4}^{\prime}(t))  =   (0, 2)
-          \end{eqnarray*}
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      Nota que no definimos el producto exterior para cualesquiera 1-formas, sino 
+      sólo lo definimos para los vectores $dx_i$. Pero, con las propiedades anteriores
+      podemos extender el producto exterior a cualesquiera 1-formas. Por ejemplo, si $f_i,g_i$ 
+      son funciones en un sunconjunto de $\mathbb{R}^2$, entonces:
+      \begin{eqnarray*} 
+      (f_1dx+g_1dy)\wedge (f_2dx+g_2dy) &=& f_1f_2 dx\wedge dx + f_1g_2 dx\wedge dy + g_1f_2 dy\wedge dx + g_1g_2 dy\wedge dy\\
+      &=& f_1g_2 dx\wedge dy + g_1f_2 dy\wedge dx\\
+      &=& f_1g_2 dx\wedge dy - g_1f_2 dx\wedge dy\\
+      &=& (f_1g_2 - g_1f_2) dx\wedge dy
+      \end{eqnarray*}
+    </p>
+  </div>
 
-          Observamos que cada \(\alpha_{i}\) parametriza un segmento del cuadrado.
-          Por ejemplo, \(\alpha_{1}\) parametriza el segmento \(\overrightarrow{P_{1}P_{2}}\),
-          \(\alpha_{2}\) parametriza el segmento \(\overrightarrow{P_{2}P_{3}}\),
-          \(\alpha_{3}\) parametriza el segmento \(\overrightarrow{P_{3}P_{4}}\) y
-          \(\alpha_{4}\) parametriza el segmento \(\overrightarrow{P_{4}P_{1}}\).
-          A partir de tales funciones \(\alpha_{i}\) podemos parametrizar el cuadrado
-          de la siguiente manera. Sea \(\alpha : [0, 4] \subseteq \mathbb{R}
-          \rightarrow \mathbb{R}^{2}\) una función definida como:
 
-          \begin{equation*}
-          \alpha (t) =  \left\{
-          \begin{array}{cccc}
-          \alpha_{1}(t)  & \text{ si } t \in [0, 1]  \\
-          \alpha_{2}(t - 1) & \text{ si } t \in [1, 2] \\
-          \alpha_{3}(t - 2) & \text{ si } t \in [2,3] \\
-          \alpha_{4}(t - 3) & \text{ si } t \in [3,4]
-          \end{array} \right.
-          \end{equation*}
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      Un uso muy importante del producto exterior es que ayuda a generar las 2-formas. Para 
+      generar las 2-formas necesitamos el siguiente resultado.
+    </p>
+    <h3> Teorema </h3>
+    <p>
+      Dada la base de 1-formas constantes, $\{dx_i\}_{i=1}^n$ en 
+      $\mathbb{R}^n$, el conjunto $\{dx_i\wedge dx_j\}_{1\leq i < j \leq n}$ 
+      es una base para un espacio vectorial de dimensión $\frac{n(n-1)}{2}$, 
+      llamado el espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Observa que las relaciones 
+      \begin{eqnarray*}
+      dx_i\wedge dx_j &=& - dx_j\wedge dx_i,\\
+      dx_i\wedge dx_i &=& 0,
+      \end{eqnarray*}
+      hacen que sólo necesitemos considerar los productos $dx_i\wedge dx_j$ con $i < j $ 
+      para generar el espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Una 2-forma constante tiene la forma:
+      \begin{eqnarray*} 
+    \sum_{1\leq i < j \leq n} a_{ij} dx_i\wedge dx_j, \quad a_{ij}\in\mathbb{R}.
+      \end{eqnarray*}
+    </p>
+  </div>
 
-          La función \(\alpha\) es una <b>curva suave a trozos</b>.
-          Entonces podemos calcular la integral de línea de \(\omega\) a lo largo
-          de \(\alpha\),
 
-          \begin{equation}
-          \int_{\alpha}\omega = \sum_{i = 1}^{4}\int_{\alpha_{\vert_{[i -1, i]}}}
-          \omega
-          \end{equation}
-          donde \(\alpha_{\vert_{[i -1, i]}}\) es la restricción de \(\alpha\)
-          en el intervalo \([i -1, i]\). Es importante notar que
-          \(\alpha_{\vert_{[i -1, i]}}\) es <a href="S3.html#Def:curvasEquiv">equivalente</a> a
-          \(\alpha_{i}\) y además tienen la misma orientación. Por lo tanto, por
-          el <a href="S4.html#Ejer:orientacion">Ejercicio 4.4</a> se tiene que para cada
-          \(i \in \lbrace 1, 2, 3, 4 \rbrace\)
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto. Una 2-forma en $U$ es una expresión de la forma
+      \[
+      \omega = \sum_{1\leq i < j \leq n} f_{ij} dx_i\wedge dx_j,
+      \]
+      donde cada $f_{ij}:U\to \mathbb{R}$ es una función y los $dx_i\wedge dx_j$ son 
+      vectores que forman una base del espacio de 2-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Al igual que con las 1-formas, decimos que:
+      <ul>
+      <li>
+        Si cada $f_{ij}$ es continua en $U$ decimos que $\omega$ es una 2-forma continua en $U$.
+      </li>
+      <li>
+        Si cada $f_{ij}$ es diferenciable en $U$ decimos que $\omega$ es una 2-forma diferenciable en $U$.
+      </li>
+      <li>
+        Si cada $f_{ij}$ es de clase $C^k$ decimos que $\omega$ es una 2-forma de clase $C^k$ en $U$ y así 
+        en general.
+      </li>
+    </ul>
+    </p>
+    </div>
 
-          \begin{equation}
-          \int_{\alpha_{\vert_{[i -1, i]}}}\omega = \int_{\alpha_{i}}\omega
-          \end{equation}
 
-          Entonces por (1) y (2) se sigue que
-
-          \begin{eqnarray*}
-          \int_{\alpha}\omega & = & \sum_{i = 1}^{4} \int_{\alpha_{i}}\omega \\
-           & = & \sum_{i = 1}^{4} \int_{0}^{1} -y_{i}\cdot x_{i}^{\prime} +
-           x_{i}\cdot y_{i}^{\prime} \\
-           & = & \int_{0}^{1}[-(1)\cdot (-2) + (1 - 2t) \cdot 0 ] dt  +
-           \int_{0}^{1}[-(1 - 2t)\cdot 0 + (-1) \cdot (-2) ] dt \\
-           &   & + \int_{0}^{1}[-(-1)\cdot (2) + (2t - 1) \cdot 0 ] dt +
-           \int_{0}^{1}[-(2t - 1)\cdot (0) + 1 \cdot 2 ] dt \\
-           & = & 4 \int_{0}^{1}2 dt = 8
-          \end{eqnarray*}
-
-          Por lo tanto \(\int_{\alpha}\omega  = 8\).
+    <div class="definicion-box">
+      <h2 class="number-title"> Definición </h2>
+      <p>
+        Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto y
+        $\omega = \sum_{1\leq i < j \leq n} f_{ij} dx_i\wedge dx_j$
+        una 2-forma continua en $U$.
+      </p>
+      <p>
+        Dada $S\subseteq U$ una superficie suave (ó suave a trozos) definimos
+        la integral de $\omega$ sobre $S$ de manera análoga al caso de las 1-formas.
+        En concreto, si $\varphi:D\to U$, con $D\subseteq \mathbb{R}^2$ una región compacta,
+        es una parametrización suave de $S$, dada por
+        $\varphi(u,v)=(x_1(u,v),\dots, x_n(u,v))$, entonces:
+        \[
+        \int_S \omega = \iint_D \sum_{1\leq i < j \leq n} f_{ij}(\varphi(u,v))
+        \left(\partial_u x_i\, \partial_v x_j - \partial_v x_i\, \partial_u x_j\right) du\, dv.
+        \]
+        Es decir, en el integrando aparece el determinante jacobiano
+        \[
+        \frac{\partial(x_i,x_j)}{\partial(u,v)} =
+        \det\begin{pmatrix} \partial_u x_i & \partial_v x_i\\ \partial_u x_j & \partial_v x_j \end{pmatrix}
+        = \partial_u x_i\, \partial_v x_j - \partial_v x_i\, \partial_u x_j .
+        \]
+      </p>
+      <p>
+        Para entender de dónde sale esta fórmula, recordemos que en la integral de una 1-forma
+        sobre una curva se hace la sustitución $dx_i \mapsto x_i'(t)\,dt$. Aquí hacemos lo mismo:
+        $dx_i \mapsto \partial_u x_i\, du + \partial_v x_i\, dv$, y usamos las propiedades del
+        producto exterior ($du\wedge du = dv\wedge dv = 0$ y $dv\wedge du = - du\wedge dv$):
+        \begin{eqnarray*}
+        dx_i\wedge dx_j &\mapsto& (\partial_u x_i\, du + \partial_v x_i\, dv)\wedge(\partial_u x_j\, du + \partial_v x_j\, dv)\\
+        &=& \partial_u x_i\, \partial_v x_j\, du\wedge dv + \partial_v x_i\, \partial_u x_j\, dv\wedge du\\
+        &=& \left(\partial_u x_i\, \partial_v x_j - \partial_v x_i\, \partial_u x_j\right) du\wedge dv.
+        \end{eqnarray*}
+        Finalmente, $du\wedge dv$ se interpreta como $du\, dv$, el elemento de área en $D$.
+      </p>
+      <p>
+        Notas.
+      </p>
+      <ol>
+        <li>
+          La integral depende de la orientación de $S$: si intercambiamos los papeles de $u$ y $v$,
+          el determinante jacobiano cambia de signo y la integral también. Se puede probar que, salvo
+          este signo, la integral no depende de la parametrización elegida.
+        </li>
+        <li>
+          Si $n=2$, $S=D$ y $\varphi$ es la identidad, entonces $\omega = f\, dx\wedge dy$ y
+          \[
+          \int_D f\, dx\wedge dy = \iint_D f(x,y)\, dx\, dy.
+          \]
+        </li>
+        <li>
+          Si $n=3$, toda 2-forma se puede escribir como
+          $\omega = A\, dy\wedge dz + B\, dz\wedge dx + C\, dx\wedge dy$
+          (como $dz\wedge dx = - dx\wedge dz$, esto sólo cambia el signo del coeficiente de $dx\wedge dz$).
+          Los tres determinantes jacobianos $\frac{\partial(y,z)}{\partial(u,v)}$,
+          $\frac{\partial(z,x)}{\partial(u,v)}$ y $\frac{\partial(x,y)}{\partial(u,v)}$
+          son exactamente las tres componentes del vector $\varphi_u\times\varphi_v$, por lo que
+          \[
+          \int_S \omega = \iint_D \mathbb{F}(\varphi(u,v))\cdot(\varphi_u\times\varphi_v)\, du\, dv,
+          \]
+          que es el flujo del campo $\mathbb{F}=(A,B,C)$ a través de $S$.
         </li>
       </ol>
+      <p>
+        Por ejemplo, sea $\omega = z\, dx\wedge dy + y\, dx\wedge dz$ en $\mathbb{R}^3$ y sea $S$ la superficie
+        parametrizada por 
+        $$\varphi(u,v) = (u+v,\, u-v,\, uv),$$ 
+        con $(u,v)\in D=[0,1]\times[0,1]$.
+        Aquí $\frac{\partial(x,y)}{\partial(u,v)} = -2$ y $\frac{\partial(x,z)}{\partial(u,v)} = u-v$, así que
+        \begin{eqnarray*}
+        \int_S\omega &=&  \int_0^1\int_0^1 \Big( uv\cdot(-2) + (u-v)(u-v) \Big) du\, dv
+        \\
+        &=&  \int_0^1\int_0^1 (u^2+v^2-4uv)\, du\, dv \\
+        &=& \frac{1}{3}+\frac{1}{3}-1 \\
+        &=& -\frac{1}{3}.
+        \end{eqnarray*}
       </p>
     </div>
 
-    </div>
+    <div class="definicion-box">
+      <h2 class="number-title"> Definición </h2>
+      <p>
+        Dada una 1-forma diferenciable en un abierto $U\subseteq \mathbb{R}^n$,  
+        $\omega = \sum_{i=1}^n f_i dx_i$, definimos su derivada exterior como la 2-forma dada por
+        
+        \[
+        d\omega= \sum_{i=1}^n df_i \wedge dx_i
+        \]
+        donde $df_i$ es la derivada exterior de $f_i$:. Usando que 
+        \[
+        df_i = \sum_{j=1}^n \frac{\partial f_i}{\partial x_j} dx_j
+        \]
+        y las propiedades del producto exterior obtenemos que:
+        \begin{eqnarray*}
+        d\omega &=& \sum_{j=1}^n df_j \wedge dx_j\\
+        &=& \sum_{j=1}^n \left(\sum_{i=1}^n \frac{\partial f_j}{\partial x_i} dx_i\right) \wedge dx_j\\
+       &=& \sum_{j=1}^n \sum_{i=1}^n \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i \neq j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &+& \sum_{1\leq j < i \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j  \\
+       &=& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &-& \sum_{1\leq j < i \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_j \wedge dx_i  \\
+       &\overset{k=j< l=i}{=}& \sum_{1\leq i < j \leq n} \left( \frac{\partial f_j}{\partial x_i} \right) dx_i \wedge dx_j \\
+       &-& \sum_{1\leq k < l \leq n} \left( \frac{\partial f_k}{\partial x_l} \right) dx_k \wedge dx_l  \\
+        \end{eqnarray*}
+        y notando que la segunda suma tiene la misma forma que la primera, obtenemos finalmente que:
+
+        \[
+        d\omega = \sum_{1\leq i < j \leq n} \left(\frac{\partial f_j}{\partial x_i} - \frac{\partial f_i}{\partial x_j}\right) dx_i\wedge dx_j.
+        \]
+      </p>
+      </div>
 
 
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      De la misma manera, el producto exterior ayuda a generar las 3-formas. Para
+      generarlas necesitamos el siguiente resultado.
+    </p>
+    <h3> Teorema </h3>
+    <p>
+      Dada la base de 1-formas constantes, $\{dx_i\}_{i=1}^n$ en
+      $\mathbb{R}^n$, el conjunto $\{dx_i\wedge dx_j\wedge dx_k\}_{1\leq i < j < k \leq n}$
+      es una base para un espacio vectorial de dimensión $\binom{n}{3}=\frac{n(n-1)(n-2)}{6}$,
+      llamado el espacio de 3-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Observa que, por la asociatividad y la antisimetría del producto exterior, intercambiar dos
+      factores cualesquiera cambia el signo:
+      \begin{eqnarray*}
+      dx_i\wedge dx_j\wedge dx_k &=& - dx_j\wedge dx_i\wedge dx_k,\\
+      dx_i\wedge dx_j\wedge dx_k &=& - dx_i\wedge dx_k\wedge dx_j,
+      \end{eqnarray*}
+      y que el producto es $0$ si se repite algún índice, por ejemplo
+      $dx_1\wedge dx_2\wedge dx_1 = - dx_1\wedge dx_1\wedge dx_2 = 0$.
+      Por lo tanto, todo producto $dx_i\wedge dx_j\wedge dx_k$ es $0$ o es $\pm$ uno de los
+      productos con $i < j < k$. Por ejemplo,
+      \[
+      dx_3\wedge dx_1\wedge dx_2 = - dx_1\wedge dx_3\wedge dx_2 = dx_1\wedge dx_2\wedge dx_3.
+      \]
+      Esto hace que sólo necesitemos considerar los productos con $i < j < k$ para generar el
+      espacio de 3-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Una 3-forma constante tiene la forma:
+      \begin{eqnarray*}
+      \sum_{1\leq i < j < k \leq n} a_{ijk} dx_i\wedge dx_j\wedge dx_k, \quad a_{ijk}\in\mathbb{R}.
+      \end{eqnarray*}
+    </p>
+    <p>
+      Por ejemplo, en $\mathbb{R}^3$ el espacio de 3-formas constantes tiene dimensión $1$, con base
+      $\{dx\wedge dy\wedge dz\}$. En $\mathbb{R}^2$ no hay 3-formas constantes distintas de cero
+      (la dimensión es $\binom{2}{3}=0$), porque no se pueden elegir tres índices distintos.
+    </p>
+  </div>
 
 
-    <div class="nota-box">
-      <h2 class="number-title"> Nota </h2>
-      <h3>
-        La integral de línea extiende la integral usual.
-     </h3>
-     <p>
-       Queremos ver que la integral de Riemann
-       \[
-       \int_a^b f(x)dx,
-       \]
-       donde \(f:[a,b]\to \mathbb{R}\) es una función continua,
-       se puede ver como un integral de una 1-forma.
-       </p>
-       <p>
-       Primero notamos que, las 1-formas constantes en \([a,b]\)
-       son de la forma \(Adx\), pues estamos en un espacio de una
-       dimensión (el intervalo). Así, una 1-forma en general se puede
-       escribir
-       \[
-       \omega=Adx
-       \]
-       donde \(A\) es una función \(A:[a,b]\to \mathbb{R}\) y \(dx\)
-       es la 1-forma tal que
-       \[
-       \int_{\seg{PQ}} dt= P-Q
-       \]
-       donde \(P,Q\in [a,b]\).
-     </p>
-     <p>
-       Ahora, resulta que las curvas suaves en \([a,b]\) son sencillas,
-       simplemente van a conectar dos puntos del intervalo y sólo pueden
-       viajar en el intervalo \([a,b]\). Por ejemplo
-       \(\alpha:[a,b] \to [a,b]\) con \(\alpha(t)=t\),  tiene como
-       traza el intervalo \([a,b]\) y, según la
-       <a href="S4.html#Def:Int_Lin">Definición 4.2</a>
-       \[
-       \int_\alpha \omega= \int_a^b A(\alpha(t))\alpha'(t)dt
-       =\int_a^b A(t)dt
-       \]
-       siempre y cuando \(A\) sea continua. Así recuperamos la integra
-       usual.
-     </p>
-     </div>
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Sea $U\subseteq \mathbb{R}^n$ un subconjunto abierto. Una 3-forma en $U$ es una expresión de la forma
+      \[
+      \omega = \sum_{1\leq i < j < k \leq n} f_{ijk} dx_i\wedge dx_j\wedge dx_k,
+      \]
+      donde cada $f_{ijk}:U\to \mathbb{R}$ es una función y los $dx_i\wedge dx_j\wedge dx_k$ son
+      vectores que forman una base del espacio de 3-formas constantes en $\mathbb{R}^n$.
+    </p>
+    <p>
+      Al igual que con las 1-formas y las 2-formas, decimos que:
+    </p>
+    <ul>
+      <li>
+        Si cada $f_{ijk}$ es continua en $U$ decimos que $\omega$ es una 3-forma continua en $U$.
+      </li>
+      <li>
+        Si cada $f_{ijk}$ es diferenciable en $U$ decimos que $\omega$ es una 3-forma diferenciable en $U$.
+      </li>
+      <li>
+        Si cada $f_{ijk}$ es de clase $C^k$ decimos que $\omega$ es una 3-forma de clase $C^k$ en $U$ y así
+        en general.
+      </li>
+    </ul>
+    <p>
+      Por ejemplo, en $\mathbb{R}^3$ toda 3-forma es de la forma
+      \[
+      \omega = f(x,y,z)\, dx\wedge dy\wedge dz,
+      \]
+      con $f:U\to\mathbb{R}$ una función. Siguiendo el patrón de las integrales anteriores
+      ($dx_i\mapsto$ derivadas de la parametrización, y ahora el determinante jacobiano de $3\times 3$),
+      si $V\subseteq U$ es una región sólida y usamos la parametrización identidad, la integral de $\omega$ es
+      \[
+      \int_V f\, dx\wedge dy\wedge dz = \iiint_V f(x,y,z)\, dx\, dy\, dz.
+      \]
+    </p>
+  </div>
+
+  <div class="definicion-box">
+    <h2 class="number-title"> Definición </h2>
+    <p>
+      Dada una 2-forma diferenciable en un abierto $U\subseteq \mathbb{R}^n$,
+      $\omega = \sum_{1\leq i < j \leq n} f_{ij} dx_i\wedge dx_j$, definimos su derivada exterior
+      como la 3-forma dada por
+      \[
+      d\omega= \sum_{1\leq i < j \leq n} df_{ij} \wedge dx_i\wedge dx_j,
+      \]
+      donde $df_{ij}$ es la derivada exterior de $f_{ij}$. Es la misma regla que para las 1-formas:
+      se deriva el coeficiente y se multiplica (con el producto exterior) por los vectores de la base.
+      Esta regla sigue valiendo si los $dx_i\wedge dx_j$ aparecen en otro orden (por ejemplo $dz\wedge dx$),
+      pues basta cambiar el signo en ambos lados.
+    </p>
+    <p>
+      Por ejemplo, si $\omega = x^2y\, dy\wedge dz$ en $\mathbb{R}^3$ entonces
+      \[
+      d\omega = d(x^2y)\wedge dy\wedge dz = (2xy\, dx + x^2\, dy)\wedge dy\wedge dz = 2xy\, dx\wedge dy\wedge dz,
+      \]
+      pues $dy\wedge dy\wedge dz = 0$.
+    </p>
+  </div>
 
 
+  <div class="nota-box">
+    <h2 class="number-title"> Nota </h2>
+    <p>
+      Con el lenguaje de formas diferenciales, los tres teoremas clásicos del cálculo vectorial
+      (Green, Stokes y Gauss) son el mismo enunciado:
+      \[
+      \int_{\partial M}\omega = \int_M d\omega,
+      \]
+      donde $M$ es la región (o superficie) y $\partial M$ es su frontera, con la orientación inducida.
+      Aquí sólo explicamos cómo se traduce cada teorema a este lenguaje; no damos demostraciones.
+    </p>
 
+    <h3> (i) Teorema de Green </h3>
+    <p>
+      Sea $D\subseteq\mathbb{R}^2$ una región cuya frontera $\partial D$ es una curva cerrada simple, suave a trozos
+      y orientada positivamente (en sentido contrario a las manecillas del reloj), y sean
+      $P,Q$ funciones de clase $C^1$ en un abierto que contiene a $D\cup\partial D$. Entonces
+      \[
+      \int_{\partial D} P\, dx + Q\, dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dx\, dy.
+      \]
+    </p>
+    <p>
+      Para reescribirlo con formas, consideremos la 1-forma $\omega = P\, dx + Q\, dy$. El lado izquierdo
+      es, por definición, $\int_{\partial D}\omega$ (la integral del campo $\mathbb{F}=(P,Q)$ a lo largo de $\partial D$).
+      Calculemos ahora $d\omega$:
+      \begin{eqnarray*}
+      d\omega &=& dP\wedge dx + dQ\wedge dy\\
+      &=& (\partial_x P\, dx + \partial_y P\, dy)\wedge dx + (\partial_x Q\, dx + \partial_y Q\, dy)\wedge dy\\
+      &=& \partial_x P\, dx\wedge dx + \partial_y P\, dy\wedge dx + \partial_x Q\, dx\wedge dy + \partial_y Q\, dy\wedge dy\\
+      &=& - \partial_y P\, dx\wedge dy + \partial_x Q\, dx\wedge dy\\
+      &=& (\partial_x Q - \partial_y P)\, dx\wedge dy.
+      \end{eqnarray*}
+      Aquí usamos que $dx\wedge dx = dy\wedge dy = 0$ y que $dy\wedge dx = - dx\wedge dy$. Esto es lo que hace
+      aparecer, de manera automática, la combinación $\partial_x Q - \partial_y P$ (es el caso $i=1$, $j=2$,
+      $f_1=P$, $f_2=Q$ de la fórmula general para $d\omega$). Como $D$ está parametrizada por la identidad,
+      la integral de una 2-forma sobre $D$ es una integral doble ordinaria y
+      \[
+      \int_D d\omega = \iint_D (\partial_x Q - \partial_y P)\, dx\, dy.
+      \]
+      Es decir, el teorema de Green dice exactamente que
+      \[
+      \int_{\partial D}\omega = \int_D d\omega.
+      \]
+    </p>
 
-     <div class="nota-box">
-         <h2 class="number-title"> Conclusión </h2>
-         <p>Usando la integral de 1-formas constantes
-         sobre segmentos de recta:
-         \[
-         \int_{\seg{PQ}}A_1dx_1+\cdots +A_ndx_n=\sum_{j=1}^n A_j(q_j-p_j)
-         \]
-         (con \(P=(p_1,\dots, p_n\)) y \(Q=(q_1,\dots, q_n)\))
-         definimos la integral de línea de 1-formas
-         diferenciables sobre trayectorias parametrizadas
-         suaves:
-         \[
-         \int_\alpha A_1dx_1+\cdots +A_ndx_n=\int_a^b \sum_{j=1}^nA_j(\alpha(t))\alpha_j'(t)dt
-         \]
-         </p>
+    <h3> (ii) Teorema de Stokes </h3>
+    <p>
+      Sea $S\subseteq\mathbb{R}^3$ una superficie suave a trozos y orientada, parametrizada por
+      $\varphi:D\to\mathbb{R}^3$, cuya frontera $\partial S$ es una curva cerrada suave a trozos con la orientación
+      inducida (regla de la mano derecha), y sea $\mathbb{F}=(P,Q,R)$ un campo de clase $C^1$ en un abierto que contiene a $S$.
+      Entonces
+      \[
+      \int_{\partial S} \mathbb{F}\cdot d\partial S = \iint_S (\nabla\times\mathbb{F})\cdot \mathbf{n}\, dS,
+      \qquad
+      \nabla\times\mathbb{F} = \left(\partial_y R - \partial_z Q,\ \partial_z P - \partial_x R,\ \partial_x Q - \partial_y P\right).
+      \]
+    </p>
+    <p>
+      Consideremos la 1-forma $\omega = P\, dx + Q\, dy + R\, dz$. El lado izquierdo es $\int_{\partial S}\omega$.
+      Calculemos $d\omega$:
+      \begin{eqnarray*}
+      d\omega &=& dP\wedge dx + dQ\wedge dy + dR\wedge dz\\
+      &=& \left(\partial_y P\, dy\wedge dx + \partial_z P\, dz\wedge dx\right)
+      + \left(\partial_x Q\, dx\wedge dy + \partial_z Q\, dz\wedge dy\right)
+      + \left(\partial_x R\, dx\wedge dz + \partial_y R\, dy\wedge dz\right)\\
+      &=& (\partial_y R - \partial_z Q)\, dy\wedge dz + (\partial_z P - \partial_x R)\, dz\wedge dx + (\partial_x Q - \partial_y P)\, dx\wedge dy,
+      \end{eqnarray*}
+      donde en el segundo renglón ya eliminamos los términos con factores repetidos (como $dx\wedge dx$) y en el tercero
+      usamos $dy\wedge dx = - dx\wedge dy$, $dz\wedge dy = - dy\wedge dz$ y $dx\wedge dz = - dz\wedge dx$.
+      Los coeficientes de $d\omega$ son exactamente las tres componentes de $\nabla\times\mathbb{F}$.
+      Por el caso $n=3$ de la integral de 2-formas (la integral de una 2-forma en $\mathbb{R}^3$ es el flujo del campo
+      formado por sus coeficientes), obtenemos
+      \[
+      \int_S d\omega = \iint_D (\nabla\times\mathbb{F})(\varphi)\cdot(\varphi_u\times\varphi_v)\, du\, dv = \iint_S (\nabla\times\mathbb{F})\cdot \mathbf{n}\, dS.
+      \]
+      Así, el teorema de Stokes dice nuevamente que
+      \[
+      \int_{\partial S}\omega = \int_S d\omega.
+      \]
+      El teorema de Green es el caso particular de Stokes en el que $S$ es una región del plano $xy$ y $R=0$.
+    </p>
 
-         <p>
-           Con esta definición tenemos propiedades similares
-           a las de la integral de 1-formas constantes:
-           <ol>
-             <li> la integral sobre puntos es cero:
-             \[
-             \int_{\gamma} A_1dx_1+\cdots +A_ndx_n=0
-             \]
-             cuando \(\gamma\) es un punto. Esto es consecuencia
-             directa de la <a href="S10.html#Def:Int_Lin">Definición 10.31 </a>,
-             \[
-             \int_{\gamma}\omega =\int_a^b \sum_{j=1}^n A(\gamma(t))\gamma_j'(t) dt
-             \]
-             pues si \(\gamma\) es un punto, digamos \(P_0\),
-             tenemos \(\gamma(t)=P_0\) para toda \(t\)
-             y por lo tanto \(\gamma_j'(t)=0\) para toda \(t\) y \(j\).
-          </li>
-          <li>
-            Aditividad
-            \[
-            \int_{\alpha\vee \beta} \omega = \int_\alpha \omega+ \int_\beta \omega
-            \]
-             siempre y cuando el punto final de \(\alpha\) coincida con el
-             punto inicial de \(\beta\).
+    <h3> (iii) Teorema de Gauss (o de la divergencia) </h3>
+    <p>
+      Sea $V\subseteq\mathbb{R}^3$ una región sólida cuya frontera $\partial V$ es una superficie cerrada suave a trozos, orientada
+      con la normal exterior $\mathbf{n}$, y sea $\mathbb{F}=(P,Q,R)$ un campo de clase $C^1$ en un abierto que contiene a $V\cup\partial V$.
+      Entonces
+      \[
+      \iint_{\partial V} \mathbb{F}\cdot \mathbf{n}\, dS = \iiint_V (\partial_x P + \partial_y Q + \partial_z R)\, dx\, dy\, dz.
+      \]
+    </p>
+    <p>
+      Ahora consideremos la 2-forma $\eta = P\, dy\wedge dz + Q\, dz\wedge dx + R\, dx\wedge dy$. Por el caso $n=3$ de la integral de
+      2-formas, el lado izquierdo es $\int_{\partial V}\eta$ (el flujo de $\mathbb{F}$ a través de $\partial V$).
+      Calculemos $d\eta$ con la derivada exterior de 2-formas:
+      \begin{eqnarray*}
+      d\eta &=& dP\wedge dy\wedge dz + dQ\wedge dz\wedge dx + dR\wedge dx\wedge dy\\
+      &=& (\partial_x P\, dx + \partial_y P\, dy + \partial_z P\, dz)\wedge dy\wedge dz
+      + (\partial_x Q\, dx + \partial_y Q\, dy + \partial_z Q\, dz)\wedge dz\wedge dx\\
+      && + (\partial_x R\, dx + \partial_y R\, dy + \partial_z R\, dz)\wedge dx\wedge dy\\
+      &=& \partial_x P\, dx\wedge dy\wedge dz + \partial_y Q\, dy\wedge dz\wedge dx + \partial_z R\, dz\wedge dx\wedge dy\\
+      &=& (\partial_x P + \partial_y Q + \partial_z R)\, dx\wedge dy\wedge dz.
+      \end{eqnarray*}
+      En el tercer renglón desaparecen todos los términos que repiten un factor (por ejemplo $dy\wedge dy\wedge dz = 0$),
+      y en el último usamos que $dy\wedge dz\wedge dx = dz\wedge dx\wedge dy = dx\wedge dy\wedge dz$ (permutaciones cíclicas,
+      que son dos intercambios de factores). Aparece la divergencia de $\mathbb{F}$ como coeficiente de la 3-forma $d\eta$ y
+      \[
+      \int_V d\eta = \iiint_V (\partial_x P + \partial_y Q + \partial_z R)\, dx\, dy\, dz.
+      \]
+      Es decir, el teorema de Gauss es de nuevo
+      \[
+      \int_{\partial V}\eta = \int_V d\eta.
+      \]
+    </p>
 
-            Esta propiedad  es el  <a href="./S5.html#Teo:aditividadCurvas">Teorema 5.31</a>
-          </li>
-          <li>
-            La integral respeta orientaciones:
-            \[
-            \int_{\alpha} \omega = -\int_\beta \omega
-            \]
-             siempre que \(\alpha\) sea equivalente a \(\beta\) con
-             orientaciones distintas.
+    <h3> Resumen </h3>
+    <p>
+      En $\mathbb{R}^3$, la derivada exterior contiene a los tres operadores clásicos:
+    </p>
+    <ul>
+      <li>
+        Sobre funciones: $df = \partial_x f\, dx + \partial_y f\, dy + \partial_z f\, dz$, cuyos coeficientes son las componentes del gradiente $\nabla f$.
+      </li>
+      <li>
+        Sobre 1-formas: si $\omega = P\, dx + Q\, dy + R\, dz$, los coeficientes de $d\omega$ (en $dy\wedge dz$, $dz\wedge dx$, $dx\wedge dy$) son las componentes del rotacional $\nabla\times\mathbb{F}$.
+      </li>
+      <li>
+        Sobre 2-formas: si $\eta = P\, dy\wedge dz + Q\, dz\wedge dx + R\, dx\wedge dy$, el coeficiente de $d\eta$ (en $dx\wedge dy\wedge dz$) es la divergencia $\nabla\cdot\mathbb{F}$.
+      </li>
+    </ul>
+    <p>
+      Incluso el teorema fundamental del cálculo es el caso $n=1$ de la misma fórmula: si $f$ es una función en $[a,b]$,
+      $\int_{[a,b]} df = \int_a^b f'(x)\, dx = f(b) - f(a)$, que es la "integral de $f$ sobre la frontera $\{a,b\}$", contando
+      $b$ con signo $+$ y $a$ con signo $-$.
+    </p>
+  </div>
 
-            Esta propiedad  es el  <a href="./S5.html#Lema:IndependenciaParam">Lema 5.9</a>
-          </li>
-           </ol>
-         </p>
-         <!--<p>
-           Finalmente, a pesar de que definimos la integral de línea
-           para 1-formas diferenciables (que son las que usaremos
-           con más frecuencia) es importante notar que para
-           la existencia de la integral en la <a href="S4.html#Def:Int_Lin">Definición 4.2</a>
-           y <a href="S4.html#Def:Ext_Int_Lin">Definición 4.7</a>
-           sólo es necesario la continudad de las funciones coordenadas
-           de la 1-forma (las \(A_j\)) y la continuidad de la curva
-           \(\gamma\) y su derivada. Es decir la integral de línea está
-           bien definida para 1-formas <b>continuas</b> sobre trayectorias parametrizadas
-           suaves a trozos. La familia de curvas para las cuales está definida
-           la integral de línea puede extenderse aún más, cuando se cambian
-           las trayectorias parametrizadas suaves a trozos por otra familia
-           de trayectorias que se llaman funciones de variación acotada.
-         </p>-->
-       </div>
-
-
-
-
-
-
-  </body>
-
-  </html>
+</body>
