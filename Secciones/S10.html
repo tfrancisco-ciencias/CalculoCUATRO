@@ -306,7 +306,7 @@
 
 
   <div class="nota-box">
-    <h2 class="number-title"> Nota </h2>
+    <h2 class="number-title" id="Nota2-FormasConstantes"> Nota </h2>
     <p>
       Un uso muy importante del producto exterior es que ayuda a generar las 2-formas. Para 
       generar las 2-formas necesitamos el siguiente resultado.
@@ -315,7 +315,7 @@
     <p>
       Dada la base de 1-formas constantes, $\{dx_i\}_{i=1}^n$ en 
       $\mathbb{R}^n$, el conjunto $\{dx_i\wedge dx_j\}_{1\leq i < j \leq n}$ 
-      es una base para un espacio vectorial de dimensión $\frac{n(n-1)}{2}$, 
+      es una base para un espacio vectorial de dimensión $\binom{n}{2} = \frac{n(n-1)}{2}$, 
       llamado el espacio de 2-formas constantes en $\mathbb{R}^n$.
     </p>
     <p>
@@ -328,7 +328,8 @@
       para generar el espacio de 2-formas constantes en $\mathbb{R}^n$.
     </p>
     <p>
-      Una 2-forma constante tiene la forma:
+      Como \(\{ dx_i\wedge dx_j \}_{1\leq i < j \leq n}\) es una base, toda 2-forma constante 
+      se puede escribir como:
       \begin{eqnarray*} 
     \sum_{1\leq i < j \leq n} a_{ij} dx_i\wedge dx_j, \quad a_{ij}\in\mathbb{R}.
       \end{eqnarray*}
@@ -381,7 +382,7 @@
         \int_S \omega = \iint_D \sum_{1\leq i < j \leq n} f_{ij}(\varphi(u,v))
         \left(\partial_u x_i\, \partial_v x_j - \partial_v x_i\, \partial_u x_j\right) du\, dv.
         \]
-        Es decir, en el integrando aparece el determinante jacobiano
+        Es decir, en el integrando aparece el Jacobiano (determinante de la matriz de derivadas parciales):
         \[
         \frac{\partial(x_i,x_j)}{\partial(u,v)} =
         \det\begin{pmatrix} \partial_u x_i & \partial_v x_i\\ \partial_u x_j & \partial_v x_j \end{pmatrix}
@@ -398,7 +399,7 @@
         &=& \partial_u x_i\, \partial_v x_j\, du\wedge dv + \partial_v x_i\, \partial_u x_j\, dv\wedge du\\
         &=& \left(\partial_u x_i\, \partial_v x_j - \partial_v x_i\, \partial_u x_j\right) du\wedge dv.
         \end{eqnarray*}
-        Finalmente, $du\wedge dv$ se interpreta como $du\, dv$, el elemento de área en $D$.
+        Finalmente, $du\wedge dv$ se interpreta como $du\, dv$, la integral de área en $D$.
       </p>
       <p>
         Notas.
@@ -410,39 +411,58 @@
           este signo, la integral no depende de la parametrización elegida.
         </li>
         <li>
-          Si $n=2$, $S=D$ y $\varphi$ es la identidad, entonces $\omega = f\, dx\wedge dy$ y
+          Si $n=2$, según la fórmula del Teorema de la <a href="#Nota2-FormasConstantes"> Nota 10.7</a>,
+          la dimensión del espacio de 2-formas constantes en \(\mathbb{R}^2\) es \(\binom{2}{2}=1\)
+          asi que \(dx\wedge dy\) genera el espacio de 2-formas constantes en \(\mathbb{R}^2\) y 
+          toda 2-forma continua se ve como \(f \, dx\wedge dy\), donde \(f\) es una función continua. Veamos 
+          como a qué se reduce la integral de \(f\, dx\wedge dy\).
+          <p>
+            En este caso la superficie es plana, es decir $S=D\subseteq \mathbb{R}^2$ y $\varphi(x,y)=(x,y)$ es la identidad,
+            su Jacobiano es 1 y entonces 
           \[
-          \int_D f\, dx\wedge dy = \iint_D f(x,y)\, dx\, dy.
+          \int_D f\, dx\wedge dy = \iint_D f(x,y)\, dx\, dy,
           \]
+          por lo que recuperamos la integral de Riemann en dimensión 2.
+          </p>
+          
+          
         </li>
         <li>
           Si $n=3$, toda 2-forma se puede escribir como
           $\omega = A\, dy\wedge dz + B\, dz\wedge dx + C\, dx\wedge dy$
           (como $dz\wedge dx = - dx\wedge dz$, esto sólo cambia el signo del coeficiente de $dx\wedge dz$).
-          Los tres determinantes jacobianos $\frac{\partial(y,z)}{\partial(u,v)}$,
+          Los tres Jacobianos $\frac{\partial(y,z)}{\partial(u,v)}$,
           $\frac{\partial(z,x)}{\partial(u,v)}$ y $\frac{\partial(x,y)}{\partial(u,v)}$
           son exactamente las tres componentes del vector $\varphi_u\times\varphi_v$, por lo que
           \[
           \int_S \omega = \iint_D \mathbb{F}(\varphi(u,v))\cdot(\varphi_u\times\varphi_v)\, du\, dv,
           \]
-          que es el flujo del campo $\mathbb{F}=(A,B,C)$ a través de $S$.
+          que es la integral del campo $\mathbb{F}=(A,B,C)$ sobre $S$.
         </li>
       </ol>
+      
+    </div>
+
+
+    <div class="info-box">
+      <h2 class="number-title"> Ejemplo </h2>
       <p>
-        Por ejemplo, sea $\omega = z\, dx\wedge dy + y\, dx\wedge dz$ en $\mathbb{R}^3$ y sea $S$ la superficie
+        Sea $\omega = z\, dx\wedge dy + y\, dx\wedge dz$ en $\mathbb{R}^3$ y sea $S$ la superficie
         parametrizada por 
-        $$\varphi(u,v) = (u+v,\, u-v,\, uv),$$ 
-        con $(u,v)\in D=[0,1]\times[0,1]$.
+        $$\varphi(u,v) = (u+v,\, u-v,\, uv), \, (u,v)\in D=[0,1]\times[0,1].$$ 
         Aquí $\frac{\partial(x,y)}{\partial(u,v)} = -2$ y $\frac{\partial(x,z)}{\partial(u,v)} = u-v$, así que
         \begin{eqnarray*}
-        \int_S\omega &=&  \int_0^1\int_0^1 \Big( uv\cdot(-2) + (u-v)(u-v) \Big) du\, dv
-        \\
+        \int_S\omega &=&  \int_S z\, dx\wedge dy + y\, dx\wedge dz \\
+        &=& \int_D\left(  z(u,v) \frac{\partial(x,y)}{\partial(u,v)} + y(u,v)\frac{\partial(x,z)}{\partial(u,v)} \right) \, du\, dv \\
+        &=& \int_0^1\int_0^1 \Big( uv\cdot(-2) + (u-v)(u-v) \Big) du\, dv\\
         &=&  \int_0^1\int_0^1 (u^2+v^2-4uv)\, du\, dv \\
         &=& \frac{1}{3}+\frac{1}{3}-1 \\
         &=& -\frac{1}{3}.
         \end{eqnarray*}
       </p>
+
     </div>
+
 
     <div class="definicion-box">
       <h2 class="number-title"> Definición </h2>
@@ -516,7 +536,7 @@
       \end{eqnarray*}
     </p>
     <p>
-      Por ejemplo, en $\mathbb{R}^3$ el espacio de 3-formas constantes tiene dimensión $1$, con base
+      Por ejemplo, en $\mathbb{R}^3$ el espacio de 3-formas constantes tiene dimensión $\binom{3}{3}=1$, con base
       $\{dx\wedge dy\wedge dz\}$. En $\mathbb{R}^2$ no hay 3-formas constantes distintas de cero
       (la dimensión es $\binom{2}{3}=0$), porque no se pueden elegir tres índices distintos.
     </p>
@@ -638,7 +658,7 @@
       inducida (regla de la mano derecha), y sea $\mathbb{F}=(P,Q,R)$ un campo de clase $C^1$ en un abierto que contiene a $S$.
       Entonces
       \[
-      \int_{\partial S} \mathbb{F}\cdot d\partial S = \iint_S (\nabla\times\mathbb{F})\cdot \mathbf{n}\, dS,
+      \int_{\partial S} \mathbb{F}\cdot d\partial S = \iint_S (\nabla\times\mathbb{F})\cdot \, dS,
       \qquad
       \nabla\times\mathbb{F} = \left(\partial_y R - \partial_z Q,\ \partial_z P - \partial_x R,\ \partial_x Q - \partial_y P\right).
       \]
@@ -659,7 +679,7 @@
       Por el caso $n=3$ de la integral de 2-formas (la integral de una 2-forma en $\mathbb{R}^3$ es el flujo del campo
       formado por sus coeficientes), obtenemos
       \[
-      \int_S d\omega = \iint_D (\nabla\times\mathbb{F})(\varphi)\cdot(\varphi_u\times\varphi_v)\, du\, dv = \iint_S (\nabla\times\mathbb{F})\cdot \mathbf{n}\, dS.
+      \int_S d\omega = \iint_D (\nabla\times\mathbb{F})(\varphi)\cdot(\varphi_u\times\varphi_v)\, du\, dv = \iint_S (\nabla\times\mathbb{F})\cdot \, dS.
       \]
       Así, el teorema de Stokes dice nuevamente que
       \[
@@ -674,7 +694,7 @@
       con la normal exterior $\mathbf{n}$, y sea $\mathbb{F}=(P,Q,R)$ un campo de clase $C^1$ en un abierto que contiene a $V\cup\partial V$.
       Entonces
       \[
-      \iint_{\partial V} \mathbb{F}\cdot \mathbf{n}\, dS = \iiint_V (\partial_x P + \partial_y Q + \partial_z R)\, dx\, dy\, dz.
+      \iint_{\partial V} \mathbb{F}\cdot \, dS = \iiint_V (\partial_x P + \partial_y Q + \partial_z R)\, dx\, dy\, dz.
       \]
     </p>
     <p>
